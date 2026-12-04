@@ -9,6 +9,10 @@
     "build:seo": "pnpm --filter frontend build:seo",
     "build:frontend:seo": "pnpm --filter frontend build:seo:strict",
     "preview": "pnpm --filter frontend preview",
+    "test": "pnpm --filter frontend test:unit",
+    "test:unit": "pnpm --filter frontend test:unit",
+    "test:ui": "pnpm --filter frontend test:ui",
+    "test:all": "pnpm --filter frontend test:unit && pnpm build && pnpm --filter frontend test:ui",
     "deploy": "pnpm build:frontend:seo && firebase deploy"
   },
   "keywords": [

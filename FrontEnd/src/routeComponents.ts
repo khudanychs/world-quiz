@@ -5,22 +5,24 @@ type RouteLoader = () => Promise<{ default: ComponentType }>;
 
 interface RouteEntry {
   match: (plainPath: string) => boolean;
-  load: RouteLoader;
-  resolved: ComponentType | null;
+  preload: () => Promise<void>;
   Component: FC;
 }
 
 function createRouteEntry(match: (plainPath: string) => boolean, load: RouteLoader): RouteEntry {
   const LazyComponent = lazy(load);
-  const entry: RouteEntry = {
+  let resolved: ComponentType | null = null;
+  return {
     match,
-    load,
-    resolved: null,
+    async preload() {
+      if (resolved) return;
+      const mod = await load();
+      resolved = mod.default;
+    },
     Component: function RouteComponent() {
-      return entry.resolved ? createElement(entry.resolved) : createElement(LazyComponent);
+      return resolved ? createElement(resolved) : createElement(LazyComponent);
     },
   };
-  return entry;
 }
 
 const routeEntries = {
@@ -92,13 +94,12 @@ const orderedEntries = Object.values(routeEntries);
 export async function preloadInitialRoute(pathname: string): Promise<void> {
   const plainPath = stripLocalePrefix(pathname).replace(/\/+$/, '') || '/';
   const entry = orderedEntries.find((candidate) => candidate.match(plainPath));
-  if (!entry || entry.resolved) {
+  if (!entry) {
     return;
   }
 
   try {
-    const mod = await entry.load();
-    entry.resolved = mod.default;
+    await entry.preload();
   } catch {
     // Let React.lazy handle retry/error boundary normally if preload fails.
   }

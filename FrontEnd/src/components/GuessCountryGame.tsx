@@ -423,7 +423,7 @@ export default function GuessCountryGame() {
                 coordinates={[0, 0]}
                 geoUrl={topologyData ?? undefined}
                 gameMode
-                markerSizeMultiplier={isDesktop ? 0.52 : 0.47}
+                markerSizeMultiplier={0.85}
                 getCountryFill={getCountryFill}
                 onCountryClick={handleCountryClick}
                 isDesktop={isDesktop}

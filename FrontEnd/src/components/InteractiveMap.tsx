@@ -6,44 +6,18 @@ import { useTranslation } from 'react-i18next';
 import { normalizeCountryName, isClickableInGameMode, isHiddenTerritory } from "../utils/countries";
 import { getLocalizedName } from "../utils/i18nUtils";
 import { SMALL_ISLAND_MARKERS } from "../utils/markerPositions";
+import {
+  ZOOM_CONFIG,
+  getMarkerRadius,
+  getMarkerStrokeWidth,
+  getMarkerStrokeColor,
+} from "../utils/markerSizing";
 import { getBaseLanguage } from "../utils/localeRouting";
 import { fetchCountriesTopology, getLoadedCountriesTopologySync } from "../utils/countriesData";
 import "./InteractiveMap.css";
 
 const PROJECTION = "geoNaturalEarth1" as const;
 const HOVER_THROTTLE_MS = 33;
-
-/* ============================================================================
-   MARKER CONFIGURATION - Edit these values to customize marker appearance
-   ============================================================================ */
-
-// Desktop marker settings (screens >= 900px)
-const DESKTOP_MARKER = {
-  baseRadius: 8,      // Starting size at zoom=1 (fully zoomed out)
-  minRadius: 4,       // Smallest allowed size
-  zoomExponent: 0.4,  // How fast markers shrink when zooming (lower = slower)
-  strokeColor: "#2d3748",
-  baseStrokeWidth: 1.1,
-  minStrokeWidth: 0.6,
-  strokeZoomExponent: 0.6,
-};
-
-// Mobile marker settings (screens < 900px)
-const MOBILE_MARKER = {
-  baseRadius: 3.5,  // Starting size at zoom=1
-  minRadius: 1.5,   // Smallest allowed size (smaller for easier selection of tiny islands)
-  zoomExponent: 0.5,  // Shrinks faster than desktop
-  strokeColor: "#2d3748",
-  baseStrokeWidth: 0.8,
-  minStrokeWidth: 0.3,
-  strokeZoomExponent: 0.5,
-};
-
-// Zoom limits
-const ZOOM_CONFIG = {
-  minZoom: 0.9,
-  maxZoom: 50,
-};
 
 const ZOOM_STEP_FACTOR = 1.6;
 const ZOOM_EPSILON = 0.001;
@@ -53,8 +27,6 @@ function clampZoom(value: number): number {
   return Math.round(clamped * 10000) / 10000;
 }
 
-/* ============================================================================ */
-
 /** Check if a country has a custom marker */
 const SMALL_ISLAND_MARKER_NAME_SET = new Set(
   Object.keys(SMALL_ISLAND_MARKERS).map((markerName) => normalizeCountryName(markerName))
@@ -62,36 +34,6 @@ const SMALL_ISLAND_MARKER_NAME_SET = new Set(
 
 function hasCustomMarker(countryName: string): boolean {
   return SMALL_ISLAND_MARKER_NAME_SET.has(normalizeCountryName(countryName));
-}
-
-/**
- * Calculate adaptive marker radius based on zoom level and screen size
- * Formula: max(minRadius, baseRadius / zoom^exponent)
- */
-function getMarkerRadius(zoom: number, isDesktop: boolean, sizeMultiplier: number): number {
-  const config = isDesktop ? DESKTOP_MARKER : MOBILE_MARKER;
-  return Math.max(
-    config.minRadius * sizeMultiplier,
-    (config.baseRadius / Math.pow(zoom, config.zoomExponent)) * sizeMultiplier
-  );
-}
-
-/**
- * Calculate adaptive stroke width based on zoom level and screen size
- * Formula: max(minStrokeWidth, baseStrokeWidth / zoom^exponent)
- */
-function getMarkerStrokeWidth(zoom: number, isDesktop: boolean, sizeMultiplier: number): number {
-  const config = isDesktop ? DESKTOP_MARKER : MOBILE_MARKER;
-  return Math.max(
-    config.minStrokeWidth * sizeMultiplier,
-    (config.baseStrokeWidth / Math.pow(zoom, config.strokeZoomExponent)) * sizeMultiplier
-  );
-}
-
-/** Get stroke color based on device type */
-function getMarkerStrokeColor(isDesktop: boolean): string {
-  const config = isDesktop ? DESKTOP_MARKER : MOBILE_MARKER;
-  return config.strokeColor;
 }
 
 type RSMGeography = {
@@ -560,7 +502,7 @@ export default memo(function InteractiveMap({
               data-country={norm}
               cx={x}
               cy={y}
-              r={getMarkerRadius(activeZoom, isDesktop, markerSizeMultiplier)}
+              r={getMarkerRadius(activeZoom, isDesktop, markerSizeMultiplier, width)}
               fill={fill}
               stroke={getMarkerStrokeColor(isDesktop)}
               strokeWidth={getMarkerStrokeWidth(activeZoom, isDesktop, markerSizeMultiplier)}
