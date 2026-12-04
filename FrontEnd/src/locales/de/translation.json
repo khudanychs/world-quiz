@@ -744,7 +744,7 @@
     }
   },
   "game": {
-    "startHint": "Tippe auf ein Land, um zu starten",
+    "startHint": "Tippe auf ein Land, um zu starten!",
     "loading": "Lädt...",
     "loadError": "Fehler beim Laden:",
     "attempts": "Versuche",

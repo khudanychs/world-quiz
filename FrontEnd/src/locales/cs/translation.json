@@ -744,7 +744,7 @@
     }
   },
   "game": {
-    "startHint": "Začněte tím, že kliknete na jakýkoliv stát na mapě",
+    "startHint": "Začněte tím, že kliknete na jakýkoliv stát na mapě!",
     "loading": "Načítám data...",
     "loadError": "Chyba načítání kvízu:",
     "attempts": "Pokusy",

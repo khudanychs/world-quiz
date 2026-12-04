@@ -410,8 +410,7 @@ export default function GuessCountryGame() {
           >
             {showStartHint && (
               <div className="guess-country-start-hud" aria-live="polite">
-                <span className="guess-country-start-dot" aria-hidden="true" />
-                <span>{t("game.startHint")}</span>
+                {t("game.startHint")}
               </div>
             )}
             <Suspense fallback={<div className="guess-country-loading">{t("game.loading")}</div>}>

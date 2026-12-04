@@ -744,7 +744,7 @@
     }
   },
   "game": {
-    "startHint": "Start by tapping any country on the map",
+    "startHint": "Start by tapping any country on the map!",
     "loading": "Loading...",
     "loadError": "Error loading game:",
     "attempts": "Attempts",
