@@ -1,0 +1,72 @@
+.interactive-map-root {
+  position: relative;
+  display: block;
+}
+
+/* Show zoom buttons only on devices with a fine hoverable pointer (laptops/desktops)
+   and enough viewport room so touchscreens and tiny viewports stay uncluttered. */
+.map-zoom-controls {
+  display: none;
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 5;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+  overflow: hidden;
+  user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 480px) and (min-height: 360px) {
+  .map-zoom-controls {
+    display: flex;
+  }
+}
+
+.map-zoom-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 36px;
+  min-block-size: 36px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #f8fafc;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.map-zoom-btn + .map-zoom-btn {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.map-zoom-btn:hover:not([aria-disabled="true"]) {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.map-zoom-btn:active:not([aria-disabled="true"]) {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.map-zoom-btn:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: -3px;
+}
+
+.map-zoom-btn[aria-disabled="true"] {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-zoom-btn {
+    transition: none;
+  }
+}

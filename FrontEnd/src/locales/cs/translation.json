@@ -500,7 +500,10 @@
     "clickCountryHint": "Klikněte na stát pro zobrazení podrobností.",
     "loadingMap": "Kreslím mapu...",
     "interactiveGlobeAria": "Interaktivní glóbus",
-    "playQuizCta": "Zahrát kvíz"
+    "playQuizCta": "Zahrát kvíz",
+    "zoomControlsAria": "Ovládání přiblížení mapy",
+    "zoomIn": "Přiblížit",
+    "zoomOut": "Oddálit"
   },
   "seo": {
     "routes": {

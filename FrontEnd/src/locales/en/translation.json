@@ -500,7 +500,10 @@
     "clickCountryHint": "Click a country to see details",
     "loadingMap": "Loading map...",
     "interactiveGlobeAria": "Interactive globe",
-    "playQuizCta": "Play Quiz"
+    "playQuizCta": "Play Quiz",
+    "zoomControlsAria": "Map zoom controls",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
   },
   "seo": {
     "routes": {

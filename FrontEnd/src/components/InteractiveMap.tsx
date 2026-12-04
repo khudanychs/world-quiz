@@ -1,5 +1,5 @@
 // Shared interactive map component used by both WorldMap and FlagMatchGame
-import { memo, useRef, useEffect, useCallback, useMemo } from "react";
+import { memo, useRef, useEffect, useCallback, useMemo, useState } from "react";
 import { ComposableMap, Geographies, Geography, ZoomableGroup } from "react-simple-maps";
 import { geoNaturalEarth1 } from "d3-geo";
 import { useTranslation } from 'react-i18next';
@@ -8,6 +8,7 @@ import { getLocalizedName } from "../utils/i18nUtils";
 import { SMALL_ISLAND_MARKERS } from "../utils/markerPositions";
 import { getBaseLanguage } from "../utils/localeRouting";
 import { withStaticDataVersion } from "../utils/staticAssetVersion";
+import "./InteractiveMap.css";
 
 const PROJECTION = "geoNaturalEarth1" as const;
 const DEFAULT_GEO_URL = withStaticDataVersion('/countries-110m.json');
@@ -44,6 +45,14 @@ const ZOOM_CONFIG = {
   minZoom: 0.9,
   maxZoom: 50,
 };
+
+const ZOOM_STEP_FACTOR = 1.6;
+const ZOOM_EPSILON = 0.001;
+
+function clampZoom(value: number): number {
+  const clamped = Math.min(ZOOM_CONFIG.maxZoom, Math.max(ZOOM_CONFIG.minZoom, value));
+  return Math.round(clamped * 10000) / 10000;
+}
 
 /* ============================================================================ */
 
@@ -158,7 +167,7 @@ export default memo(function InteractiveMap({
   renderGeographies = true,
   markerSizeMultiplier = 1,
 }: InteractiveMapProps) {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const currentLanguage = getBaseLanguage(i18n.language);
   const geoUrl = customGeoUrl ?? DEFAULT_GEO_URL;
   
@@ -167,6 +176,83 @@ export default memo(function InteractiveMap({
   const hoverTimerRef = useRef<number | null>(null);
   const pendingHoverRef = useRef<string | null>(null);
   const lastHoverEmittedRef = useRef<string | null>(null);
+  const onMoveEndRef = useRef(onMoveEnd);
+  onMoveEndRef.current = onMoveEnd;
+
+  // Keep local pan/zoom in sync with both user interactions and parent resets
+  // so +/- zoom buttons stay centered on the current viewport even when a parent
+  // does not mirror manual panning (e.g. regional Flag Match or Guess the Country).
+  const propLon = coordinates[0];
+  const propLat = coordinates[1];
+  const [viewPos, setViewPos] = useState<{ coordinates: [number, number]; zoom: number }>(() => ({
+    coordinates: [propLon, propLat],
+    zoom,
+  }));
+  const viewPosRef = useRef(viewPos);
+  viewPosRef.current = viewPos;
+
+  useEffect(() => {
+    setViewPos((prev) => {
+      if (
+        prev.zoom === zoom &&
+        prev.coordinates[0] === propLon &&
+        prev.coordinates[1] === propLat
+      ) {
+        return prev;
+      }
+      const next = { coordinates: [propLon, propLat] as [number, number], zoom };
+      viewPosRef.current = next;
+      return next;
+    });
+  }, [propLon, propLat, zoom]);
+
+  // Restore d3-zoom's default filter so trackpad pinch-to-zoom (wheel + ctrlKey)
+  // works on laptop touchpads while still ignoring Ctrl+click and secondary buttons.
+  const filterZoomEvent = useCallback((event: Event) => {
+    const pointerEvent = event as MouseEvent & { ctrlKey?: boolean; button?: number };
+    return (!pointerEvent.ctrlKey || event.type === "wheel") && !pointerEvent.button;
+  }, []);
+
+  const handleZoomGroupMoveEnd = useCallback(
+    (nextPos: { zoom: number; coordinates: [number, number] }) => {
+      const [nextLon, nextLat] = nextPos.coordinates;
+      const safeCoords: [number, number] =
+        Number.isFinite(nextLon) && Number.isFinite(nextLat)
+          ? [nextLon, nextLat]
+          : viewPosRef.current.coordinates;
+      const safeZoom = Number.isFinite(nextPos.zoom)
+        ? clampZoom(nextPos.zoom)
+        : viewPosRef.current.zoom;
+      const normalized = { coordinates: safeCoords, zoom: safeZoom };
+      viewPosRef.current = normalized;
+      setViewPos(normalized);
+      onMoveEndRef.current?.(normalized);
+    },
+    []
+  );
+
+  const handleZoomBy = useCallback((direction: "in" | "out") => {
+    const current = viewPosRef.current;
+    const rawNext =
+      direction === "in"
+        ? current.zoom * ZOOM_STEP_FACTOR
+        : current.zoom / ZOOM_STEP_FACTOR;
+    const nextZoom = clampZoom(rawNext);
+    if (Math.abs(nextZoom - current.zoom) < ZOOM_EPSILON) {
+      return;
+    }
+    const nextPos = {
+      coordinates: current.coordinates,
+      zoom: nextZoom,
+    };
+    viewPosRef.current = nextPos;
+    setViewPos(nextPos);
+    onMoveEndRef.current?.(nextPos);
+  }, []);
+
+  const activeZoom = viewPos.zoom;
+  const isAtMinZoom = activeZoom <= ZOOM_CONFIG.minZoom + ZOOM_EPSILON;
+  const isAtMaxZoom = activeZoom >= ZOOM_CONFIG.maxZoom - ZOOM_EPSILON;
   
   // Create projection function for coordinate transformation
   const projection = useMemo(
@@ -237,26 +323,28 @@ export default memo(function InteractiveMap({
 
 
   return (
-    <ComposableMap
-      projection={PROJECTION}
-      projectionConfig={{ scale, center }}
-      width={width}
-      height={height}
-      style={{ width, height, display: "block", transform: "translateZ(0)" }}
-    >
-      <ZoomableGroup
-        center={coordinates}
-        zoom={zoom}
-        minZoom={ZOOM_CONFIG.minZoom}
-        maxZoom={ZOOM_CONFIG.maxZoom}
-        onMoveEnd={onMoveEnd}
+    <div className="interactive-map-root" style={{ width, height }}>
+      <ComposableMap
+        projection={PROJECTION}
+        projectionConfig={{ scale, center }}
+        width={width}
+        height={height}
+        style={{ width, height, display: "block", transform: "translateZ(0)" }}
       >
-        {/* Water feature underlays — rendered BEFORE land so land masks them */}
-        {renderUnderlay && (
-          <g style={{ pointerEvents: underlayInteractive ? "all" : "none" }}>
-            {renderUnderlay(projection, zoom, isDesktop)}
-          </g>
-        )}
+        <ZoomableGroup
+          center={viewPos.coordinates}
+          zoom={activeZoom}
+          minZoom={ZOOM_CONFIG.minZoom}
+          maxZoom={ZOOM_CONFIG.maxZoom}
+          filterZoomEvent={filterZoomEvent}
+          onMoveEnd={handleZoomGroupMoveEnd}
+        >
+          {/* Water feature underlays — rendered BEFORE land so land masks them */}
+          {renderUnderlay && (
+            <g style={{ pointerEvents: underlayInteractive ? "all" : "none" }}>
+              {renderUnderlay(projection, activeZoom, isDesktop)}
+            </g>
+          )}
 
         {geoLandPath && (
           <path
@@ -452,10 +540,10 @@ export default memo(function InteractiveMap({
               data-country={norm}
               cx={x}
               cy={y}
-              r={getMarkerRadius(zoom, isDesktop, markerSizeMultiplier)}
+              r={getMarkerRadius(activeZoom, isDesktop, markerSizeMultiplier)}
               fill={fill}
               stroke={getMarkerStrokeColor(isDesktop)}
-              strokeWidth={getMarkerStrokeWidth(zoom, isDesktop, markerSizeMultiplier)}
+              strokeWidth={getMarkerStrokeWidth(activeZoom, isDesktop, markerSizeMultiplier)}
               style={{
                 cursor: markerInteractive ? "pointer" : (blockedByRegion ? "not-allowed" : "default"),
                 transition: "none",
@@ -470,10 +558,60 @@ export default memo(function InteractiveMap({
         {/* Physical geography feature overlays */}
         {renderOverlay && (
           <g style={{ pointerEvents: overlayInteractive ? "all" : "none" }}>
-            {renderOverlay(projection, zoom, isDesktop)}
+            {renderOverlay(projection, activeZoom, isDesktop)}
           </g>
         )}
       </ZoomableGroup>
     </ComposableMap>
+
+      <div
+        className="map-zoom-controls"
+        role="group"
+        aria-label={t("worldMap.zoomControlsAria")}
+        onDoubleClick={(event) => event.stopPropagation()}
+      >
+        <button
+          type="button"
+          className="map-zoom-btn"
+          aria-label={t("worldMap.zoomIn")}
+          aria-disabled={isAtMaxZoom}
+          onClick={() => handleZoomBy("in")}
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          className="map-zoom-btn"
+          aria-label={t("worldMap.zoomOut")}
+          aria-disabled={isAtMinZoom}
+          onClick={() => handleZoomBy("out")}
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+        </button>
+      </div>
+    </div>
   );
 });

@@ -155,6 +155,7 @@ export default function GuessCountryGame() {
     ? Math.max(360, Math.min(dimensions.height, desktopMapMaxH))
     : Math.max(230, Math.min(dimensions.height, mobileMapMaxH));
   const INNER_W = OUTER_W - FRAME * 2;
+  const INNER_H = OUTER_H - FRAME * 2;
   const FIT_SCALE = Math.max(1, Math.round(INNER_W * 0.32));
 
   const [loading, setLoading] = useState(true);
@@ -420,8 +421,8 @@ export default function GuessCountryGame() {
             )}
             <Suspense fallback={<div className="guess-country-loading">{t("game.loading")}</div>}>
               <InteractiveMap
-                width={OUTER_W}
-                height={OUTER_H}
+                width={INNER_W}
+                height={INNER_H}
                 scale={FIT_SCALE}
                 zoom={1}
                 coordinates={[0, 0]}
