@@ -38,12 +38,10 @@
   align-items: center;
   justify-content: center;
   background: rgba(0, 0, 0, 0.9);
-  animation: fadeIn 0.2s ease-out;
 }
 
 .region-selector-content {
   text-align: center;
-  animation: scaleIn 0.3s ease-out;
   max-width: min(90vw, 600px);
   padding: clamp(20px, 4vw, 40px);
   background: rgba(255, 255, 255, 0.05);
@@ -67,19 +65,11 @@
 
 .region-button-grid {
   display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: clamp(12px, 2.5vw, 16px);
   margin-bottom: 24px;
 }
 
-.region-button-grid.portrait {
-  grid-template-columns: 1fr;
-}
-
-.region-button-grid.landscape {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-/* World Button */
 .region-btn-world {
   display: flex;
   align-items: center;
@@ -93,10 +83,13 @@
   overflow-wrap: break-word;
   word-break: break-word;
   hyphens: auto;
+  grid-column: 1 / -1;
 }
 
-.region-button-grid.landscape .region-btn-world {
-  grid-column: 1 / -1;
+@media (orientation: portrait) {
+  .region-button-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Region Buttons - Base Style */

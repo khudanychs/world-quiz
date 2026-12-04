@@ -37,7 +37,7 @@ import { incrementGuessCountryWins } from "../utils/leaderboardUtils";
 import { useAuth } from "../contexts/AuthContext";
 import { buildLocalizedPath, getBaseLanguage } from "../utils/localeRouting";
 import { SEO_TRANSLATIONS, toCanonicalUrlWithLanguage, getSeoOgImage } from "../seo/seo-translations";
-import { withStaticDataVersion } from "../utils/staticAssetVersion";
+import { fetchCountriesData, fetchCountriesTopology } from "../utils/countriesData";
 import "./GuessCountryGame.css";
 import "./FlagMatchGame.css";
 
@@ -158,9 +158,11 @@ export default function GuessCountryGame() {
   const INNER_H = OUTER_H - FRAME * 2;
   const FIT_SCALE = Math.max(1, Math.round(INNER_W * 0.32));
 
-  const [loading, setLoading] = useState(true);
+  const isPrerender = typeof window !== "undefined" && window.__WORLD_QUIZ_PRERENDER__ === true;
+  const [loading, setLoading] = useState(() => !isPrerender);
   const [loadError, setLoadError] = useState("");
   const [mapReady, setMapReady] = useState(false);
+  const [topologyData, setTopologyData] = useState<Topology | null>(null);
   const handleMapLoaded = useCallback(() => setMapReady(true), []);
   const [restLookup, setRestLookup] = useState<Record<string, RestLookupInfo>>({});
   const [countryByCode, setCountryByCode] = useState<Map<string, PlayableCountry>>(new Map());
@@ -200,6 +202,7 @@ export default function GuessCountryGame() {
   }, []);
 
   useEffect(() => {
+    if (isPrerender) return;
     let alive = true;
 
     (async () => {
@@ -207,20 +210,10 @@ export default function GuessCountryGame() {
         setLoading(true);
         setLoadError("");
 
-        const [countriesRes, topologyRes] = await Promise.all([
-          fetch(withStaticDataVersion('/countries-full.json'), { cache: 'no-store' }),
-          fetch(withStaticDataVersion('/countries-110m.json'), { cache: 'no-store' }),
-        ]);
-
-        if (!countriesRes.ok) {
-          throw new Error(`countries-full.json HTTP ${countriesRes.status}`);
-        }
-        if (!topologyRes.ok) {
-          throw new Error(`countries-110m.json HTTP ${topologyRes.status}`);
-        }
-
-        const countries = (await countriesRes.json()) as CountryData[];
-        const topology = (await topologyRes.json()) as Topology;
+        const [countries, topology] = (await Promise.all([
+          fetchCountriesData(),
+          fetchCountriesTopology(),
+        ])) as [CountryData[], Topology];
 
         // population/area/region/subregion now live in the local
         // countries-full.json — no external REST Countries call needed.
@@ -275,6 +268,7 @@ export default function GuessCountryGame() {
         if (!alive) return;
 
         const nextCodes = Array.from(playable.keys());
+        setTopologyData(topology);
         setRestLookup(builtLookup);
         setCountryByCode(playable);
         setPlayableCodes(nextCodes);
@@ -292,7 +286,7 @@ export default function GuessCountryGame() {
     return () => {
       alive = false;
     };
-  }, [i18n.language, t]);
+  }, [i18n.language, isPrerender, t]);
 
   // Save stat when user wins (any number of attempts)
   useEffect(() => {
@@ -390,8 +384,8 @@ export default function GuessCountryGame() {
         description="Find the target country in five attempts using distance and direction hints on the world map."
         canonicalUrl={toCanonicalUrlWithLanguage("/game/guess-country", currentLanguage)}
         ogImage={getSeoOgImage(SEO_TRANSLATIONS.routes.home)}
-        contentReady={!loading && playableCodes.length > 0 && mapReady}
-        contentError={loadError}
+        contentReady={isPrerender || (!loading && playableCodes.length > 0 && mapReady)}
+        contentError={isPrerender ? undefined : loadError}
       />
       <h1 className="sr-only">{seoH1}</h1>
       <div
@@ -406,6 +400,7 @@ export default function GuessCountryGame() {
       >
       <BackButton to={buildLocalizedPath('/', currentLanguage)} label={t("nav.menu")} />
 
+      {!isPrerender && (
       <div className="guess-country-layout">
         <div className="guess-country-map-col">
           <div
@@ -426,6 +421,7 @@ export default function GuessCountryGame() {
                 scale={FIT_SCALE}
                 zoom={1}
                 coordinates={[0, 0]}
+                geoUrl={topologyData ?? undefined}
                 gameMode
                 markerSizeMultiplier={isDesktop ? 0.52 : 0.47}
                 getCountryFill={getCountryFill}
@@ -472,6 +468,7 @@ export default function GuessCountryGame() {
           </div>
         </aside>
       </div>
+      )}
 
       {!loading && !loadError && target && isGameOver && (
         <div className="win-animation-overlay guess-country-win-overlay" role="dialog" aria-modal="true">

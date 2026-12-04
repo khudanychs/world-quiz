@@ -62,7 +62,9 @@ export default function PhysicalGeoGame() {
     ? PHYSICAL_GEO_SEO_KEYS[categoryKey]
     : "physicalGeo";
   const seoH1 = t(`seo.h1.${seoGuideKey}`);
+  const isPrerender = typeof window !== "undefined" && window.__WORLD_QUIZ_PRERENDER__ === true;
   const showSelector = categoryKey === null;
+  const activeCategoryKey = isPrerender ? null : categoryKey;
   const canonicalPhysicalGeoPath = categoryKey
     ? `/game/physical-geo/${categoryKey}`
     : "/game/physical-geo";
@@ -120,7 +122,7 @@ export default function PhysicalGeoGame() {
     needsDetailedLandMask,
     hasActiveMode,
     dataError,
-  } = useGeoData(categoryKey, activeMode, FIT_SCALE, INNER_W, INNER_H);
+  } = useGeoData(activeCategoryKey, activeMode, FIT_SCALE, INNER_W, INNER_H);
 
   const handleMapMoveEnd = useCallback(({ zoom, coordinates }: { zoom: number; coordinates: [number, number] }) => {
     setPos((prev) => {
@@ -210,11 +212,11 @@ export default function PhysicalGeoGame() {
   );
 
   useEffect(() => {
-    if (!categoryKey) {
+    if (!activeCategoryKey) {
       return;
     }
-    game.startNewGame(categoryKey);
-  }, [categoryKey, i18n.language]);
+    game.startNewGame(activeCategoryKey);
+  }, [activeCategoryKey, i18n.language]);
 
   const { waterFeatures, landFeatures } = useMemo(
     () => activeMode.splitFeatures(game.features),
@@ -329,6 +331,9 @@ export default function PhysicalGeoGame() {
   ]);
 
 
+  const hasHudContent = Boolean(game.loadError || dataError || game.gameOver || (!game.loading && game.currentFeature));
+  const shouldRenderPlaySurface = !showSelector && !isPrerender;
+
   return (
     <>
       <SEOHelmet
@@ -336,8 +341,8 @@ export default function PhysicalGeoGame() {
         description="Locate mountains, rivers, lakes, deserts, and marine features in the Physical Geography mode."
         canonicalUrl={toCanonicalUrlWithLanguage(canonicalPhysicalGeoPath, currentLanguage)}
         ogImage={getSeoOgImage(SEO_TRANSLATIONS.routes.home)}
-        contentReady={showSelector || (!game.loading && !!game.currentFeature && canRenderFeatureOverlay)}
-        contentError={showSelector ? undefined : game.loadError || dataError}
+        contentReady={isPrerender || showSelector || (!game.loading && !!game.currentFeature && canRenderFeatureOverlay)}
+        contentError={isPrerender || showSelector ? undefined : game.loadError || dataError}
       />
       <h1 className="sr-only">{seoH1}</h1>
       {showSelector && (
@@ -347,7 +352,7 @@ export default function PhysicalGeoGame() {
             <h2 className="phys-category-title">🌍 {t("physicalGeoGame.title")}</h2>
             <p className="phys-category-subtitle">{t("physicalGeoGame.chooseCategory")}</p>
 
-            <div className={`phys-category-grid ${isPortrait ? "portrait" : "landscape"}`}>
+            <div className="phys-category-grid">
               {CATEGORY_GROUPS.map((group) => (
                 <Link
                   key={group.key}
@@ -375,6 +380,7 @@ export default function PhysicalGeoGame() {
           label={t("physicalGeoGame.menu")}
           style={useConstrainedBackButton ? CONSTRAINED_BACK_BUTTON_STYLE : undefined}
         />
+        {shouldRenderPlaySurface && hasHudContent && (
         <HUDCard
           isPortrait={isPortrait}
           isConstrained={isConstrained}
@@ -410,6 +416,7 @@ export default function PhysicalGeoGame() {
             isPortrait={isHudPortrait}
           />}
         </HUDCard>
+        )}
 
         {/* ── Win Animation ─────────────────────────── */}
         {game.showWinAnimation && (
@@ -466,6 +473,7 @@ export default function PhysicalGeoGame() {
             </div>
           </div>
         )}
+        {shouldRenderPlaySurface && (
         <div
           ref={wrapperRef}
           style={{
@@ -521,6 +529,7 @@ export default function PhysicalGeoGame() {
             </div>
           )}
         </div>
+        )}
       </div>
       <GameSeoSection
         guideKey={seoGuideKey}

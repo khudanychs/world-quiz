@@ -1,6 +1,6 @@
 /**
- * Shared utility for fetching countries-full.json
- * Prevents duplicate fetches across components by caching the promise
+ * Shared utility for fetching static country datasets (countries-full.json and countries-110m.json).
+ * Shares in-flight promises and parsed results across components while respecting HTTP immutable caching.
  */
 
 import { withStaticDataVersion } from './staticAssetVersion';
@@ -24,9 +24,11 @@ interface CountryData {
 let countriesPromise: Promise<CountryData[]> | null = null;
 let loadedCountries: any[] | null = null;
 
+let topologyPromise: Promise<any> | null = null;
+let loadedTopology: any | null = null;
+
 /**
- * Fetches countries-full.json with caching
- * Multiple calls will share the same promise, preventing duplicate network requests
+ * Fetches countries-full.json with in-memory & in-flight deduplication.
  */
 export async function fetchCountriesData(): Promise<any[]> {
   if (loadedCountries) {
@@ -34,10 +36,10 @@ export async function fetchCountriesData(): Promise<any[]> {
   }
 
   if (!countriesPromise) {
-    countriesPromise = fetch(withStaticDataVersion('/countries-full.json'), { cache: 'no-store' })
+    countriesPromise = fetch(withStaticDataVersion('/countries-full.json'))
       .then((response) => {
         if (!response.ok) {
-          throw new Error('Failed to load countries-full.json');
+          throw new Error(`countries-full.json HTTP ${response.status}`);
         }
         return response.json();
       })
@@ -46,23 +48,57 @@ export async function fetchCountriesData(): Promise<any[]> {
         return data;
       })
       .catch((error) => {
-        // Reset promise on error so next call will retry
         countriesPromise = null;
         throw error;
       });
   }
-  
+
   return countriesPromise;
+}
+
+/**
+ * Fetches countries-110m.json TopoJSON with in-memory & in-flight deduplication.
+ */
+export async function fetchCountriesTopology(): Promise<any> {
+  if (loadedTopology) {
+    return loadedTopology;
+  }
+
+  if (!topologyPromise) {
+    topologyPromise = fetch(withStaticDataVersion('/countries-110m.json'))
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`countries-110m.json HTTP ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        loadedTopology = data;
+        return data;
+      })
+      .catch((error) => {
+        topologyPromise = null;
+        throw error;
+      });
+  }
+
+  return topologyPromise;
 }
 
 export function getLoadedCountriesSync(): any[] | null {
   return loadedCountries;
 }
 
+export function getLoadedCountriesTopologySync(): any | null {
+  return loadedTopology;
+}
+
 /**
- * Clears the cached promise (useful for testing or force-refresh scenarios)
+ * Clears cached promises and payloads (useful for testing or force-refresh scenarios).
  */
 export function clearCountriesCache(): void {
   countriesPromise = null;
   loadedCountries = null;
+  topologyPromise = null;
+  loadedTopology = null;
 }

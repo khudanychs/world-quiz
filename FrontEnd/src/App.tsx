@@ -1,4 +1,4 @@
-import React, { useState, lazy, Suspense, useEffect, useRef, useMemo } from 'react';
+import React, { useState, Suspense, useEffect, useRef, useMemo } from 'react';
 import { Routes, Route, Navigate, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Navbar } from './components/Navbar';
@@ -11,25 +11,26 @@ import {
   getBaseLanguage,
   buildLocalizedPath,
 } from './utils/localeRouting';
-import { withStaticDataVersion } from './utils/staticAssetVersion';
+import { fetchCountriesData, fetchCountriesTopology } from './utils/countriesData';
 import { changeAppLanguage } from './i18n';
 import { auth } from './firebase';
+import {
+  AuthRoute,
+  SetNicknameRoute,
+  SettingsRoute,
+  WorldMapRoute,
+  FlagMatchRoute,
+  CardMatchRoute,
+  PhysicalGeoRoute,
+  GuessCountryRoute,
+  MainMenuRoute,
+  LeaderboardsRoute,
+  CountryIndexRoute,
+  NotFoundRoute,
+  PrivacyPolicyRoute,
+  TermsConditionsRoute,
+} from './routeComponents';
 import './App.css';
-
-const Auth = lazy(() => import('./components/Auth').then(m => ({ default: m.Auth })));
-const SetNickname = lazy(() => import('./components/SetNickname').then(m => ({ default: m.SetNickname })));
-const Settings = lazy(() => import('./components/Settings').then(m => ({ default: m.Settings })));
-const WorldMap = lazy(() => import('./WorldMap'));
-const FlagMatchGame = lazy(() => import('./components/FlagMatchGame'));
-const CardMatchGame = lazy(() => import('./components/CardMatchGame'));
-const PhysicalGeoGame = lazy(() => import('./components/PhysicalGeoGame'));
-const GuessCountryGame = lazy(() => import('./components/GuessCountryGame'));
-const MainMenu = lazy(() => import('./components/MainMenu'));
-const LeaderboardsPage = lazy(() => import('./pages/LeaderboardsPage'));
-const CountryIndex = lazy(() => import('./pages/CountryIndex'));
-const NotFound = lazy(() => import('./pages/NotFound'));
-const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
-const TermsConditions = lazy(() => import('./pages/TermsConditions'));
   
 const LoadingFallback = () => {
   const { t } = useTranslation();
@@ -126,19 +127,19 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 }
 
 const appRoutes = [
-  { path: 'auth', element: <GuestRoute><Auth /></GuestRoute> },
-  { path: 'set-nickname', element: <ProtectedRoute><SetNickname /></ProtectedRoute> },
-  { path: '', element: <VerifiedOrGuestRoute><MainMenu /></VerifiedOrGuestRoute> },
-  { path: 'leaderboards', element: <VerifiedOrGuestRoute><LeaderboardsPage /></VerifiedOrGuestRoute> },
-  { path: 'countries/:countryCode?', element: <VerifiedOrGuestRoute><CountryIndex /></VerifiedOrGuestRoute> },
-  { path: 'map', element: <VerifiedOrGuestRoute><WorldMap /></VerifiedOrGuestRoute> },
-  { path: 'game/flags/:regionKey?', element: <VerifiedOrGuestRoute><FlagMatchGame /></VerifiedOrGuestRoute> },
-  { path: 'game/guess-country', element: <VerifiedOrGuestRoute><GuessCountryGame /></VerifiedOrGuestRoute> },
-  { path: 'game/physical-geo/:modeKey?', element: <VerifiedOrGuestRoute><PhysicalGeoGame /></VerifiedOrGuestRoute> },
-  { path: 'settings', element: <ProtectedRoute><Settings /></ProtectedRoute> },
-  { path: 'terms', element: <TermsConditions /> },
-  { path: 'game/shape-match', element: <VerifiedOrGuestRoute><CardMatchGame /></VerifiedOrGuestRoute> },
-  { path: 'privacy', element: <PrivacyPolicy /> },
+  { path: 'auth', element: <GuestRoute><AuthRoute /></GuestRoute> },
+  { path: 'set-nickname', element: <ProtectedRoute><SetNicknameRoute /></ProtectedRoute> },
+  { path: '', element: <VerifiedOrGuestRoute><MainMenuRoute /></VerifiedOrGuestRoute> },
+  { path: 'leaderboards', element: <VerifiedOrGuestRoute><LeaderboardsRoute /></VerifiedOrGuestRoute> },
+  { path: 'countries/:countryCode?', element: <VerifiedOrGuestRoute><CountryIndexRoute /></VerifiedOrGuestRoute> },
+  { path: 'map', element: <VerifiedOrGuestRoute><WorldMapRoute /></VerifiedOrGuestRoute> },
+  { path: 'game/flags/:regionKey?', element: <VerifiedOrGuestRoute><FlagMatchRoute /></VerifiedOrGuestRoute> },
+  { path: 'game/guess-country', element: <VerifiedOrGuestRoute><GuessCountryRoute /></VerifiedOrGuestRoute> },
+  { path: 'game/physical-geo/:modeKey?', element: <VerifiedOrGuestRoute><PhysicalGeoRoute /></VerifiedOrGuestRoute> },
+  { path: 'settings', element: <ProtectedRoute><SettingsRoute /></ProtectedRoute> },
+  { path: 'terms', element: <TermsConditionsRoute /> },
+  { path: 'game/shape-match', element: <VerifiedOrGuestRoute><CardMatchRoute /></VerifiedOrGuestRoute> },
+  { path: 'privacy', element: <PrivacyPolicyRoute /> },
 ];
 
 export default function App() {
@@ -231,6 +232,13 @@ export default function App() {
       return;
     }
 
+    // Physical Geography uses GeoLand.json instead of countries-full/countries-110m;
+    // skip warming unrelated country datasets when landing directly on it.
+    const initialPath = stripLocalePrefix(window.location.pathname);
+    if (initialPath.startsWith('/game/physical-geo')) {
+      return;
+    }
+
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
     const shouldSkipPrefetch = connection?.saveData || connection?.effectiveType === '2g';
     if (shouldSkipPrefetch) {
@@ -240,8 +248,8 @@ export default function App() {
     let cancelled = false;
     const warmMapData = () => {
       if (cancelled) return;
-      void fetch(withStaticDataVersion('/countries-110m.json')).catch(() => {});
-      void fetch(withStaticDataVersion('/countries-full.json')).catch(() => {});
+      void fetchCountriesTopology().catch(() => {});
+      void fetchCountriesData().catch(() => {});
     };
 
     const useIdleCallback = 'requestIdleCallback' in window;
@@ -296,9 +304,9 @@ export default function App() {
               </React.Fragment>
             ))}
             {SUPPORTED_LOCALE_PREFIXES.map((lang) => (
-              <Route key={`404-${lang}`} path={`/${lang}/*`} element={<NotFound />} />
+              <Route key={`404-${lang}`} path={`/${lang}/*`} element={<NotFoundRoute />} />
             ))}
-            <Route path='*' element={<NotFound />} />
+            <Route path='*' element={<NotFoundRoute />} />
           </Routes>
         </Suspense>
       </div>

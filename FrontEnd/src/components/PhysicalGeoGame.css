@@ -14,7 +14,6 @@
   align-items: center;
   justify-content: center;
   background: rgba(0, 0, 0, 0.92);
-  animation: physFadeIn 0.2s ease-out;
 }
 
 @keyframes physFadeIn {
@@ -30,7 +29,6 @@
 .phys-category-content {
   position: relative;
   text-align: center;
-  animation: physScaleIn 0.3s ease-out;
   max-width: min(90vw, 600px);
   padding: clamp(20px, 4vw, 40px);
   background: rgba(255, 255, 255, 0.05);
@@ -60,16 +58,15 @@
 
 .phys-category-grid {
   display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: clamp(12px, 2.5vw, 16px);
   margin-bottom: 24px;
 }
 
-.phys-category-grid.portrait {
-  grid-template-columns: 1fr;
-}
-
-.phys-category-grid.landscape {
-  grid-template-columns: repeat(2, 1fr);
+@media (orientation: portrait) {
+  .phys-category-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Category Buttons - Base Style */

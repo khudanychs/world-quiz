@@ -6,8 +6,14 @@ import { BASE_W, BASE_H, calculateMapDimensions } from "../utils/mapConstants";
  * Provides dimensions, portrait detection, and auto-updates on resize.
  */
 export function useMapDimensions() {
-  const [dimensions, setDimensions] = useState({ width: BASE_W, height: BASE_H });
-  const [isPortrait, setIsPortrait] = useState(window.innerHeight > window.innerWidth);
+  const [dimensions, setDimensions] = useState(() =>
+    typeof window !== "undefined"
+      ? calculateMapDimensions(window.innerWidth, window.innerHeight)
+      : { width: BASE_W, height: BASE_H }
+  );
+  const [isPortrait, setIsPortrait] = useState(() =>
+    typeof window !== "undefined" ? window.innerHeight > window.innerWidth : false
+  );
 
   useEffect(() => {
     const update = () => {

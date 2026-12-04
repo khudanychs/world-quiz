@@ -21,7 +21,7 @@ import {
 import { FRAME, FRAME_COLOR } from './utils/mapConstants';
 import { SEO_TRANSLATIONS, toCanonicalUrlWithLanguage, getSeoOgImage } from './seo/seo-translations';
 import { buildLocalizedPath, getBaseLanguage } from './utils/localeRouting';
-import { withStaticDataVersion } from './utils/staticAssetVersion';
+import { fetchCountriesData } from './utils/countriesData';
 
 // Lazy load the heavy InteractiveMap component
 const InteractiveMap = lazy(() => import('./components/InteractiveMap'));
@@ -50,9 +50,11 @@ export default function WorldMap() {
   const [selected, setSelected] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
 
+  const isPrerender = typeof window !== "undefined" && window.__WORLD_QUIZ_PRERENDER__ === true;
+
   /** Country data: lookup by name */
   const [countryLookup, setCountryLookup] = useState<Record<string, CountryInfoWithCapitals>>({});
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(() => !isPrerender);
   const [mapReady, setMapReady] = useState(false);
   const handleMapLoaded = useCallback(() => setMapReady(true), []);
 
@@ -60,14 +62,14 @@ export default function WorldMap() {
   const wrapperRef = useRef<HTMLDivElement>(null);
   usePreventWheelScroll(wrapperRef);
 
-  /** Load country data once on startup from local file */
+  /** Load country data once on startup from shared cached dataset */
   useEffect(() => {
+    if (isPrerender) return;
     let alive = true;
     (async () => {
       try {
         setLoading(true);
-        const res = await fetch(withStaticDataVersion('/countries-full.json'));
-        const data = (await res.json()) as Array<{
+        const data = (await fetchCountriesData()) as Array<{
           name: { common: string };
           cca2: string;
           flags: { svg?: string; png?: string };
@@ -88,7 +90,7 @@ export default function WorldMap() {
     return () => {
       alive = false;
     };
-  }, [i18n.language]);
+  }, [i18n.language, isPrerender]);
 
   /** Get country info for display */
   function getCountryInfo(countryNameRaw: string): CountryInfoWithCapitals | null {
@@ -141,7 +143,7 @@ export default function WorldMap() {
         description={seo.description}
         canonicalUrl={toCanonicalUrlWithLanguage(seo.path, currentLanguage)}
         ogImage={getSeoOgImage(seo)}
-        contentReady={!loading && Object.keys(countryLookup).length > 0 && mapReady}
+        contentReady={isPrerender || (!loading && Object.keys(countryLookup).length > 0 && mapReady)}
       />
       <h1 className="sr-only">{seoH1}</h1>
       <div
@@ -331,7 +333,8 @@ export default function WorldMap() {
         </div>
       )}
 
-      {/* --- Rounded rectangle frame + clip --- */}
+      {/* --- Rounded rectangle frame + clip (omitted from static prerender to avoid baking 1280x720 SVG) --- */}
+      {!isPrerender && (
       <div
         ref={wrapperRef}
         style={getMapWrapperStyle(OUTER_W, OUTER_H, FRAME, FRAME_COLOR)}
@@ -380,6 +383,7 @@ export default function WorldMap() {
           />
         </Suspense>
       </div>
+      )}
       {/* Positioned below the map on narrow/short screens and docked top-right on wide desktop */}
       <Link
         className="world-map-quiz-cta"

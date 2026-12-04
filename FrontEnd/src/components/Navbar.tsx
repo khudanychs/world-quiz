@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../contexts/AuthContext';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
@@ -125,6 +126,9 @@ export function Navbar() {
 
   return (
     <>
+      <Helmet>
+        <link rel="preload" as="image" href="/newlogo.webp" type="image/webp" fetchPriority="high" />
+      </Helmet>
       <nav className="navbar navbar-custom">
         <div className="container-fluid">
           {/* Logo / Brand - clickable to home */}

@@ -10,7 +10,7 @@ import {
   buildCountryLookupWithCapitals
 } from "../utils/countries";
 import { SMALL_ISLAND_MARKERS } from "../utils/markerPositions";
-import { withStaticDataVersion } from "../utils/staticAssetVersion";
+import { fetchCountriesData, fetchCountriesTopology } from "../utils/countriesData";
 
 // Type definitions to replace 'any'
 type Position = number[];
@@ -122,27 +122,22 @@ export function useCardMatchGame(pair: { first: CardKind; second: CardKind }) {
       try {
         setState((s) => ({ ...s, loading: true, loadError: "" }));
 
-        // Load REST Countries data for flags
-        const restRes = await fetch(withStaticDataVersion('/countries-full.json'));
-        if (!restRes.ok) {
-          throw new Error(`Failed to load countries (HTTP ${restRes.status})`);
-        }
-        const restData = (await restRes.json()) as Array<{
-          name: { common: string };
-          cca2: string;
-          flags: { svg?: string; png?: string };
-          capital?: string[];
-        }>;
+        // Load country metadata and TopoJSON in parallel from shared immutable cache
+        const [restData, topology] = (await Promise.all([
+          fetchCountriesData(),
+          fetchCountriesTopology(),
+        ])) as [
+          Array<{
+            name: { common: string };
+            cca2: string;
+            flags: { svg?: string; png?: string };
+            capital?: string[];
+          }>,
+          any,
+        ];
 
         const lookup = buildRestLookup(restData, i18n.language);
         const caps = buildCountryLookupWithCapitals(restData, i18n.language);
-
-        // Load TopoJSON for country shapes
-        const topoRes = await fetch(withStaticDataVersion('/countries-110m.json'));
-        if (!topoRes.ok) {
-          throw new Error(`Failed to load map (HTTP ${topoRes.status})`);
-        }
-        const topology = await topoRes.json();
 
         if (!alive) return;
 

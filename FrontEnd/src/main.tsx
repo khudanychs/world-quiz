@@ -4,6 +4,7 @@ import { HelmetProvider } from 'react-helmet-async'
 import { BrowserRouter } from 'react-router-dom'
 import { AuthProvider } from './contexts/AuthContext'
 import { initI18n } from './i18n'
+import { preloadInitialRoute } from './routeComponents'
 import './index.css'
 import App from './App'
 
@@ -21,4 +22,7 @@ function renderApp() {
   )
 }
 
-void initI18n().finally(renderApp)
+void Promise.all([
+  initI18n(),
+  preloadInitialRoute(window.location.pathname),
+]).finally(renderApp)

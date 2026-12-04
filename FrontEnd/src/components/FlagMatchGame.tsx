@@ -68,8 +68,9 @@ export default function FlagMatchGame() {
     }
     return FLAG_REGION_ROUTES[routeRegionKey];
   }, [hasValidRegionRoute, routeRegionKey]);
+  const isPrerender = typeof window !== "undefined" && window.__WORLD_QUIZ_PRERENDER__ === true;
   const showRegionSelector = !regionKey || !hasValidRegionRoute;
-  const hasUserSelected = !showRegionSelector;
+  const hasUserSelected = !showRegionSelector && !isPrerender;
   const canonicalFlagPath = hasValidRegionRoute && routeRegionKey
     ? `/game/flags/${routeRegionKey}`
     : "/game/flags";
@@ -77,8 +78,12 @@ export default function FlagMatchGame() {
   const [showRegionalIndicator, setShowRegionalIndicator] = useState(true);
   const [mapReadyRoute, setMapReadyRoute] = useState<string | null>(null);
 
-  // Use custom hook for game logic (only initialize if a region has been selected)
-  const game = useFlagMatchGame(showRegionSelector ? null : selectedRegion, hasUserSelected, getBaseLanguage(i18n.language));
+  // Use custom hook for game logic (skip random round initialization during static SEO prerender)
+  const game = useFlagMatchGame(
+    showRegionSelector || isPrerender ? null : selectedRegion,
+    hasUserSelected,
+    getBaseLanguage(i18n.language)
+  );
 
   // Track if streak has been saved to avoid duplicates
   const streakSavedRef = useRef(false);
@@ -147,7 +152,9 @@ export default function FlagMatchGame() {
   // Track viewport dimensions to handle non-standard / constrained aspect ratios
   const [viewport, setViewport] = useState(() => ({
     width: typeof window !== "undefined" ? window.innerWidth : 1200,
-    height: typeof window !== "undefined" ? window.innerHeight : 800,
+    height: typeof window !== "undefined"
+      ? (window.visualViewport ? window.visualViewport.height : window.innerHeight)
+      : 800,
   }));
 
   useEffect(() => {
@@ -289,6 +296,9 @@ export default function FlagMatchGame() {
       : defaultFill;
   }, [game.getCountryCode, game.correctSet, game.skippedSet, game.lastClicked]);
 
+  const hasHudContent = Boolean(game.loadError || game.gameOver || (!game.loading && game.currentTarget));
+  const shouldRenderPlaySurface = !showRegionSelector && !isPrerender;
+
   return (
     <>
       <SEOHelmet
@@ -296,8 +306,8 @@ export default function FlagMatchGame() {
         description="Match country flags in world or regional mode and build your streak in World Quiz."
         canonicalUrl={toCanonicalUrlWithLanguage(canonicalFlagPath, currentLanguage)}
         ogImage={getSeoOgImage(SEO_TRANSLATIONS.routes.home)}
-        contentReady={showRegionSelector || (!game.loading && !!game.currentTarget && mapReadyRoute === routeRegionKey)}
-        contentError={showRegionSelector ? undefined : game.loadError}
+        contentReady={isPrerender || showRegionSelector || (!game.loading && !!game.currentTarget && mapReadyRoute === routeRegionKey)}
+        contentError={isPrerender || showRegionSelector ? undefined : game.loadError}
       />
       <h1 className="sr-only">{seoH1}</h1>
       <span ref={cooldownIndicatorRef} className="flag-click-cooldown" aria-hidden="true">
@@ -317,7 +327,7 @@ export default function FlagMatchGame() {
               {t('flagMatch.regionSelectorSubtitle')}
             </p>
 
-            <div className={`region-button-grid ${isPortrait ? 'portrait' : 'landscape'}`}>
+            <div className="region-button-grid">
               {/* World (no filter) */}
               <Link
                 to={buildLocalizedPath('/game/flags/world', currentLanguage)}
@@ -392,7 +402,8 @@ export default function FlagMatchGame() {
           style={useConstrainedBackButton ? CONSTRAINED_BACK_BUTTON_STYLE : undefined}
         />
 
-      {/* Top center panel */}
+      {/* Top center panel — omit from static prerender and initial empty load to avoid flashing a stale flag or wrong-viewport top offset */}
+      {shouldRenderPlaySurface && hasHudContent && (
       <HUDCard
         isPortrait={isPortrait}
         isConstrained={isConstrained}
@@ -424,6 +435,7 @@ export default function FlagMatchGame() {
           onDismissPracticeMode={() => setShowRegionalIndicator(false)}
         />
       </HUDCard>
+      )}
 
       {/* Win Animation */}
       {game.showWinAnimation && (
@@ -485,6 +497,7 @@ export default function FlagMatchGame() {
         </div>
       )}
 
+      {shouldRenderPlaySurface && (
       <div
         ref={wrapperRef}
         style={{
@@ -502,7 +515,7 @@ export default function FlagMatchGame() {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            background: "#e0d8c2"
+            background: "transparent"
           }}>
             <div className="map-loading-spinner" />
           </div>
@@ -525,6 +538,7 @@ export default function FlagMatchGame() {
           />
         </Suspense>
       </div>
+      )}
     </div>
     <GameSeoSection
       guideKey={seoGuideKey}

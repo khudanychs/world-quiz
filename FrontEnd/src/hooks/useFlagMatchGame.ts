@@ -8,7 +8,7 @@ import {
   FLAG_MATCH_SPECIAL_TERRITORIES,
   isClickableInGameMode,
 } from "../utils/countries";
-import { withStaticDataVersion } from "../utils/staticAssetVersion";
+import { fetchCountriesData } from "../utils/countriesData";
 
 type CountryInfo = { name: string; cca2: string; flag: string; region?: string };
 const GUESS_COOLDOWN_MS = 250;
@@ -106,10 +106,8 @@ export function useFlagMatchGame(
       try {
         setLoading(true);
         setLoadError("");
-        // Load from local file instead of external API
-        const res = await fetch(withStaticDataVersion('/countries-full.json'));
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = (await res.json()) as Array<{
+        // Load from shared cached dataset (deduplicated across map/game routes)
+        const data = (await fetchCountriesData()) as Array<{
           name: { common: string };
           cca2: string;
           flags: { svg?: string; png?: string };

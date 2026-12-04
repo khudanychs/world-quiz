@@ -7,11 +7,10 @@ import { normalizeCountryName, isClickableInGameMode, isHiddenTerritory } from "
 import { getLocalizedName } from "../utils/i18nUtils";
 import { SMALL_ISLAND_MARKERS } from "../utils/markerPositions";
 import { getBaseLanguage } from "../utils/localeRouting";
-import { withStaticDataVersion } from "../utils/staticAssetVersion";
+import { fetchCountriesTopology, getLoadedCountriesTopologySync } from "../utils/countriesData";
 import "./InteractiveMap.css";
 
 const PROJECTION = "geoNaturalEarth1" as const;
-const DEFAULT_GEO_URL = withStaticDataVersion('/countries-110m.json');
 const HOVER_THROTTLE_MS = 33;
 
 /* ============================================================================
@@ -169,7 +168,28 @@ export default memo(function InteractiveMap({
 }: InteractiveMapProps) {
   const { t, i18n } = useTranslation();
   const currentLanguage = getBaseLanguage(i18n.language);
-  const geoUrl = customGeoUrl ?? DEFAULT_GEO_URL;
+  const [defaultTopology, setDefaultTopology] = useState<object | null>(() =>
+    customGeoUrl || !renderGeographies ? null : getLoadedCountriesTopologySync()
+  );
+
+  useEffect(() => {
+    if (customGeoUrl || !renderGeographies || defaultTopology) {
+      return;
+    }
+    let alive = true;
+    void fetchCountriesTopology()
+      .then((topology) => {
+        if (alive) setDefaultTopology(topology);
+      })
+      .catch((error) => {
+        console.error("Failed to load default map topology", error);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [customGeoUrl, renderGeographies, defaultTopology]);
+
+  const resolvedGeography = customGeoUrl ?? defaultTopology;
   
   // Track if we've already notified parent about geographies
   const hasNotifiedRef = useRef(false);
@@ -359,8 +379,8 @@ export default memo(function InteractiveMap({
           />
         )}
 
-        {renderGeographies && (
-        <Geographies geography={geoUrl}>
+        {renderGeographies && resolvedGeography && (
+        <Geographies geography={resolvedGeography}>
           {({ geographies }: GeographiesArgs) => {
             // Notify parent about loaded geographies (only once)
             if (onGeographiesLoaded && geographies.length > 0 && !hasNotifiedRef.current) {
