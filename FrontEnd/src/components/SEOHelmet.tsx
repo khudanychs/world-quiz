@@ -122,9 +122,12 @@ export function SEOHelmet({
     routeKey === "auth" ||
     routeKey === "setNickname" ||
     routeKey === "settings" ||
-    routeKey === "notFound";
+    routeKey === "notFound" ||
+    routeKey === "countries";
   const shouldNoindex = noindex || routeNoindex;
-  const robotsContent = shouldNoindex ? "noindex, nofollow" : "index, follow";
+  const robotsContent = shouldNoindex
+    ? (routeKey === "countries" ? "noindex, follow" : "noindex, nofollow")
+    : "index, follow";
 
   const localizedTitle = t(`seo.routes.${routeKey}.title`, {
     defaultValue: title ?? "World Quiz",

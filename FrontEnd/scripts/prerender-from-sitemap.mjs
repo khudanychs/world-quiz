@@ -675,6 +675,25 @@ async function main() {
 
     await Promise.all(workers);
 
+    // Prerender Firebase Hosting's native 404.html so nonexistent URLs receive a true HTTP 404
+    // with noindex while still rendering the interactive custom NotFound page for humans.
+    const notFoundPage = await context.newPage();
+    try {
+      await notFoundPage.goto(`${origin}/en/404`, { waitUntil: "domcontentloaded", timeout: 30000 });
+      await notFoundPage.waitForFunction(() => {
+        if (!window.__WORLD_QUIZ_APP_MOUNTED__) return false;
+        const robots = document.querySelector('meta[name="robots"]')?.getAttribute("content") || "";
+        return robots.includes("noindex") && Boolean(document.querySelector(".not-found-page"));
+      }, undefined, { timeout: prerenderStrictSeoWaitTimeoutMs });
+      const notFoundHtml = await notFoundPage.evaluate(
+        () => `<!doctype html>\n${document.documentElement.outerHTML}\n`,
+      );
+      await fs.writeFile(path.join(distDir, "404.html"), notFoundHtml, "utf8");
+      console.log("[prerender] Prerendered static 404.html for Firebase Hosting.");
+    } finally {
+      await notFoundPage.close();
+    }
+
     await context.close();
   } finally {
     if (progressTimer) {

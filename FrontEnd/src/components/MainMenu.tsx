@@ -92,11 +92,11 @@ export default function MainMenu() {
         </a>
       </section>
 
-        <footer className="menu-footer">
+        <div className="menu-footer">
           <Link className="menu-primary" to={buildLocalizedPath('/map', currentLanguage)}>
             {t('mainMenu.exploreMap')}
           </Link>
-        </footer>
+        </div>
       </div>
     </>
   );

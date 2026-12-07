@@ -65,6 +65,13 @@ async function main() {
 
   const expectedCount = routes.length;
 
+  const notFoundStat = await safeStat(path.join(distDir, "404.html"));
+  if (!notFoundStat?.isFile()) {
+    console.error("Prerender verification failed: dist/404.html is missing.");
+    process.exitCode = 1;
+    return;
+  }
+
   if (foundCount !== expectedCount) {
     console.error(
       `Prerender verification failed: expected ${expectedCount} HTML files, found ${foundCount}.`,

@@ -10,15 +10,6 @@ const LOCALE_CONFIG = [
   { code: "de", prefix: "/de" },
 ];
 
-const SPECIAL_PLAYABLE_TERRITORIES = new Set([
-  "TW",
-  "EH",
-  "XK",
-  "AQ",
-  "GL",
-  "PS",
-]);
-
 const REGION_ROUTE_KEYS = {
   Europe: "europe",
   Asia: "asia",
@@ -152,26 +143,6 @@ async function getPhysicalGeoModeRoutes() {
   return routes;
 }
 
-function getCountryDetailRoutes(countries) {
-  const routes = new Set();
-
-  for (const country of countries) {
-    const code = typeof country?.cca2 === "string" ? country.cca2.toUpperCase() : "";
-    if (!code) {
-      continue;
-    }
-
-    const independent = country?.independent === true;
-    if (!independent && !SPECIAL_PLAYABLE_TERRITORIES.has(code)) {
-      continue;
-    }
-
-    routes.add(`/countries/${code.toLowerCase()}`);
-  }
-
-  return Array.from(routes).sort((a, b) => a.localeCompare(b));
-}
-
 async function main() {
   const countriesRaw = await fs.readFile(countriesJsonPath, "utf8");
   const countries = JSON.parse(countriesRaw);
@@ -180,17 +151,15 @@ async function main() {
     throw new Error("countries-full.json must be an array");
   }
 
-  const [baseLastmod, countriesLastmod, flagsLastmod, physicalGeoLastmod] = await Promise.all([
+  const [baseLastmod, flagsLastmod, physicalGeoLastmod] = await Promise.all([
     resolveLastmodFromFiles([
       path.join(rootDir, "src", "App.tsx"),
       path.join(rootDir, "src", "components", "MainMenu.tsx"),
       path.join(rootDir, "src", "pages", "LeaderboardsPage.tsx"),
-      path.join(rootDir, "src", "pages", "CountryIndex.tsx"),
       path.join(rootDir, "src", "pages", "PrivacyPolicy.tsx"),
       path.join(rootDir, "src", "pages", "TermsConditions.tsx"),
       path.join(rootDir, "src", "WorldMap.tsx"),
     ]),
-    resolveLastmodFromFiles([countriesJsonPath]),
     resolveLastmodFromFiles([countriesJsonPath]),
     resolveLastmodFromFiles([
       path.join(publicDir, "region_polys", "Mountain ranges.json"),
@@ -207,7 +176,6 @@ async function main() {
   const baseRoutes = [
     { path: "/", changefreq: "weekly", priority: 1.0, lastmod: baseLastmod },
     { path: "/leaderboards", changefreq: "daily", priority: 0.8, lastmod: baseLastmod },
-    { path: "/countries", changefreq: "weekly", priority: 0.9, lastmod: baseLastmod },
     { path: "/map", changefreq: "weekly", priority: 0.8, lastmod: baseLastmod },
     { path: "/terms", changefreq: "yearly", priority: 0.4, lastmod: baseLastmod },
     { path: "/privacy", changefreq: "yearly", priority: 0.4, lastmod: baseLastmod },
@@ -240,18 +208,13 @@ async function main() {
     })),
   ];
 
-  const countryDetailRoutes = getCountryDetailRoutes(countries).map((routePath) => ({
-    path: routePath,
-    changefreq: "monthly",
-    priority: 0.6,
-    lastmod: countriesLastmod,
-  }));
-
+  // Country encyclopedia pages (/countries and /countries/:code) are intentionally
+  // excluded from the sitemap and marked noindex so world-quiz.com focuses crawl
+  // budget on its interactive games and avoids cannibalizing jef.world-quiz.com.
   const allRouteEntries = [
     ...baseRoutes,
     ...staticGameRoutes,
     ...dynamicGameRoutes,
-    ...countryDetailRoutes,
   ];
 
   const dedupedEntries = Array.from(

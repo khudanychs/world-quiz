@@ -60,6 +60,7 @@ export const SEO_TRANSLATIONS = {
       description:
         "Browse country facts, capitals, population, area, languages, and neighboring countries in the World Quiz encyclopedia.",
       path: "/countries",
+      noindex: true,
     },
     terms: {
       title: "Terms and Conditions - World Quiz",
