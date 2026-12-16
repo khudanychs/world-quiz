@@ -19,12 +19,11 @@
   "mainMenu": {
     "title": "Vyberte herní režim",
     "subtitle": "Zvolte si kvíz níže, nebo prozkoumejte interaktivní mapu světa.",
-    "exploreMap": "🗺️ Prozkoumat mapu",
+    "exploreMap": "Prozkoumat mapu",
     "games": {
       "physicalGeo": {
         "title": "Fyzická geografie",
-        "description": "Najděte hory, řeky, pouště a moře na slepé mapě světa!",
-        "tag": "Nové"
+        "description": "Najděte hory, řeky, pouště a moře na slepé mapě světa!"
       },
       "flags": {
         "title": "Poznávačka vlajek",
@@ -36,13 +35,12 @@
       },
       "guessCountry": {
         "title": "Hádej zemi",
-        "description": "Odhalte skrytou zemi pomocí přesných nápověd o vzdálenosti a směru.",
-        "tag": "Nové"
+        "description": "Odhalte skrytou zemi pomocí přesných nápověd o vzdálenosti a směru."
       },
       "bangOnline": {
         "title": "Bang! Online",
         "description": "Zahrajte si legendární karetní hru z divokého západu přímo ve svém prohlížeči.",
-        "tag": "Partner"
+        "tag": "Tip"
       },
       "flagDatabase": {
         "title": "Just Enough Flags",
@@ -537,7 +535,7 @@
       },
       "guessCountry": {
         "title": "Hádání státu podle nápověd na mapě | World Quiz",
-        "description": "Uhodněte tajný stát světa na pět pokusů pomocí přesné vzdálenosti, směru kompasu a nápovědy kontinentu na interaktivní mapě World Quiz."
+        "description": "Uhodněte skrytý stát na pět pokusů na interaktivní mapě světa. Postupně odemykejte nápovědy kontinentu, populace, rozlohy, směru a vzdálenosti."
       },
       "terms": {
         "title": "Podmínky použití | World Quiz",
@@ -588,20 +586,20 @@
         "description": "Procvičte si vlajky Austrálie, Nového Zélandu a ostrovních států Tichomoří v Oceánii na interaktivní mapě s přehlednými značkami ostrovů."
       },
       "physicalGeoMountains": {
-        "title": "Slepá mapa pohoří světa – Zeměpisný kvíz | World Quiz",
-        "description": "Najděte nejznámější pohoří a vrcholy na slepé mapě světa. Otestujte si Himálaj, Andy, Alpy, Skalnaté hory, Ural i další horské masivy."
+        "title": "Slepá mapa pohoří, hor a sopek světa | World Quiz",
+        "description": "Najděte světová pohoří, vrcholy, sopky a prolákliny na slepé mapě. Procvičte Himálaj, Andy, Alpy, Mount Everest, K2, Vesuv, Etnu i další útvary."
       },
       "physicalGeoRivers": {
-        "title": "Slepá mapa řek světa – Nil a Amazonka | World Quiz",
-        "description": "Určete nejvýznamnější světové veletoky na interaktivní slepé mapě. Procvičte Nil, Amazonku, Jang-c’-ťiang, Mississippi, Dunaj a další řeky."
+        "title": "Slepá mapa řek a jezer světa | World Quiz",
+        "description": "Určete světové veletoky a velká jezera na slepé mapě. Procvičte Nil, Amazonku, Jang-c'-ťiang, Dunaj, Bajkal, Viktoriino i Hořejší jezero."
       },
       "physicalGeoDeserts": {
         "title": "Slepá mapa pouští světa – Sahara a Gobi | World Quiz",
         "description": "Vyhledejte největší světové pouště na slepé mapě. Otestujte polohu Sahary, Gobi, Kalahari, Atacamy, Arabské i Velké písečné pouště v kvízu."
       },
       "physicalGeoWaters": {
-        "title": "Slepá mapa moří, oceánů a jezer | World Quiz",
-        "description": "Poznávejte oceány, moře, zálivy, průlivy a velká jezera na slepé mapě světa. Procvičte Středozemní moře, Kaspik, Bajkal i Karibské moře."
+        "title": "Slepá mapa moří, oceánů a průlivů | World Quiz",
+        "description": "Poznávejte oceány, moře, zálivy, zátoky a průlivy na slepé mapě světa. Procvičte Středozemní, Karibské a Rudé moře, Perský záliv i Gibraltar."
       }
     },
     "h1": {
@@ -617,10 +615,10 @@
       "flagMatchAfrica": "Poznávačka vlajek Afriky",
       "flagMatchAmericas": "Poznávačka vlajek Ameriky",
       "flagMatchOceania": "Poznávačka vlajek Oceánie",
-      "physicalGeoMountains": "Slepá mapa pohoří světa",
-      "physicalGeoRivers": "Slepá mapa řek světa",
+      "physicalGeoMountains": "Slepá mapa pohoří, hor a sopek světa",
+      "physicalGeoRivers": "Slepá mapa řek a jezer světa",
       "physicalGeoDeserts": "Slepá mapa pouští světa",
-      "physicalGeoWaters": "Slepá mapa moří, oceánů a jezer"
+      "physicalGeoWaters": "Slepá mapa moří, oceánů a průlivů"
     },
     "guides": {
       "common": {
@@ -694,20 +692,20 @@
         "scope": "Zahrnuje klíčové přírodní útvary z učiva zeměpisu s českými názvy, vektorovým zvýrazněním a okamžitým vyhodnocením."
       },
       "physicalGeoMountains": {
-        "heading": "O slepé mapě pohoří světa",
-        "summary": "Určujte nejvýznamnější horská pásma a vysočiny světa – od Himálaje, And a Skalnatých hor až po Alpy, Ural, Kavkaz a Karpaty.",
-        "rule1": "Klikněte přímo na vyznačenou oblast pohoří požadovaného v horním panelu.",
-        "rule2": "V hustěji členěných oblastech Evropy a střední Asie si mapu přibližte.",
-        "rule3": "Při přeskočení se mapa automaticky posune na správné pohoří, abyste si jej zapamatovali.",
-        "scope": "Pokrývá hlavní horské soustavy všech obydlených kontinentů tak, jak se probírají na základních i středních školách."
+        "heading": "O slepé mapě pohoří, hor a sopek",
+        "summary": "Určujte světová pohoří, jednotlivé horské vrcholy, sopky a prolákliny na slepé fyzické mapě, včetně Himálaje, And, Alp, Mount Everestu či Vesuvu.",
+        "rule1": "Podívejte se na název a ikonu útvaru v horním panelu a klikněte na příslušné pohoří nebo značku vrcholu či sopky.",
+        "rule2": "V hustěji členěných oblastech Evropy, Asie a Ameriky si mapu přibližte.",
+        "rule3": "Při přeskočení se mapa automaticky posune na správnou polohu útvaru.",
+        "scope": "Obsahuje 27 pohoří, přes 50 horských vrcholů, 22 sopek a výškové prolákliny napříč všemi kontinenty."
       },
       "physicalGeoRivers": {
-        "heading": "O slepé mapě řek světa",
-        "summary": "Vyhledávejte největší světové veletoky na slepé mapě – Nil, Amazonku, Jang-c’-ťiang, Mississippi, Dunaj, Rýn, Gangu i Mekong.",
-        "rule1": "Klikněte na tok řeky zobrazené v zadání na horní liště.",
-        "rule2": "V hustých říčních sítích Evropy, Číny a Jižní Ameriky využijte přiblížení mapy.",
-        "rule3": "Tlačítkem Přeskočit si necháte polohu neznámé řeky ukázat a posunout na střed obrazovky.",
-        "scope": "Pomáhá zafixovat hlavní říční povodí, ústí do moří a klíčové vodní toky napříč všemi světadíly."
+        "heading": "O slepé mapě řek a jezer světa",
+        "summary": "Hledejte světové veletoky a 19 velkých jezer na slepé fyzické mapě, například Nil, Amazonku, Jang-c'-ťiang, Dunaj, Bajkal nebo Viktoriino jezero.",
+        "rule1": "Klikněte na tok zadané řeky nebo přímo na vyznačenou plochu hledaného jezera.",
+        "rule2": "V hustých říčních sítích a jezerních oblastech Evropy, východní Afriky, Číny a Severní Ameriky mapu přibližte.",
+        "rule3": "Tlačítkem Přeskočit si polohu neznámé řeky či jezera zobrazíte a vycentrujete na obrazovce.",
+        "scope": "Spojuje hlavní světové řeky s vybranými sladkovodními i slanými jezery, jako jsou Bajkal, Viktoriino jezero, Tanganika, Hořejší jezero nebo Mrtvé moře."
       },
       "physicalGeoDeserts": {
         "heading": "O slepé mapě pouští světa",
@@ -718,20 +716,20 @@
         "scope": "Obsahuje nejznámější subtropické, pobřežní i vnitrozemské pouště důležité pro školní i všeobecný zeměpisný přehled."
       },
       "physicalGeoWaters": {
-        "heading": "O slepé mapě moří, oceánů a jezer",
-        "summary": "Poznávejte světové oceány, okrajová i vnitřní moře, zálivy, průlivy a velká jezera na jedné interaktivní hydrografické mapě.",
-        "rule1": "Klikněte na oceán, moře, záliv či jezero zadané v horním panelu.",
-        "rule2": "Pro menší zálivy, průlivy a vnitrozemská jezera si mapu přibližte.",
-        "rule3": "Přeskočení vám automaticky zobrazí a přiblíží hledanou vodní plochu.",
-        "scope": "Spojuje světová moře s největšími sladkovodními i slanými jezery (Bajkal, Kaspické moře, Viktoriino jezero, Tanganika a další)."
+        "heading": "O slepé mapě moří, oceánů a průlivů",
+        "summary": "Poznávejte pět světových oceánů, okrajová i vnitřní moře, zálivy, zátoky a průlivy na hydrografické mapě bez státních hranic.",
+        "rule1": "Klikněte na oceán, moře, záliv, zátoku nebo průliv zadaný v horním panelu.",
+        "rule2": "Pro menší zálivy a průlivy, jako jsou Bospor, Gibraltar nebo Malacký průliv, si mapu přibližte.",
+        "rule3": "Přeskočení zobrazí polohu hledané vodní plochy a posune na ni mapu.",
+        "scope": "Zahrnuje světové oceány, pobřežní i okrajová moře, významné zálivy a klíčové námořní průlivy po celém světě."
       },
       "guessCountry": {
-        "heading": "O hře Uhodni tajný stát",
-        "summary": "Odhalte ukrytý stát světa maximálně na pět pokusů pomocí přesné vzdálenosti v kilometrech, směru kompasu a nápovědy kontinentu.",
-        "rule1": "Klikněte na libovolný stát na mapě a odešlete svůj první tip.",
-        "rule2": "Podle vzdálenosti, šipky směru a barevného odlišení postupně zužujte hledání.",
-        "rule3": "Uhodněte cílový stát do pěti pokusů a ihned si rozehrajte další náhodné kolo.",
-        "scope": "Rozvíjí prostorovou představivost, odhad vzdáleností a orientaci na mapě bez předchozí nápovědy vlajkou."
+        "heading": "O hře Hádej zemi",
+        "summary": "Odhalte ukrytý stát světa maximálně na pět pokusů pomocí nápověd, které se postupně odemykají po každém tipu.",
+        "rule1": "Klikněte na libovolný stát na mapě a hned po prvním pokusu zjistíte, zda sedí světadíl a oblast.",
+        "rule2": "Další nápovědy se odemykají postupně: od 2. pokusu populace a rozloha, od 3. směr kompasu a od 4. přesná vzdálenost v kilometrech.",
+        "rule3": "Uhodněte hledaný stát do pěti pokusů, jinak se po skončení kola zvýrazní na mapě modře.",
+        "scope": "Procvičuje orientaci na mapě, odhad velikosti a počtu obyvatel států i polohu regionů bez nápovědy vlajkou."
       },
       "worldMap": {
         "heading": "Interaktivní mapa světa k učení",

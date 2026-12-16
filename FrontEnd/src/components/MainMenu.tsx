@@ -43,7 +43,6 @@ export default function MainMenu() {
           <div className="menu-card-body">
             <h3>{t('mainMenu.games.physicalGeo.title')}</h3>
             <p>{t('mainMenu.games.physicalGeo.description')}</p>
-            <span className="menu-tag" style={{background:'#f59e0b'}}>{t('mainMenu.games.physicalGeo.tag')}</span>
           </div>
         </Link>
         <Link className="menu-card" to={buildLocalizedPath('/game/flags', currentLanguage)}>
@@ -62,7 +61,6 @@ export default function MainMenu() {
           <div className="menu-card-body">
             <h3>{t('mainMenu.games.guessCountry.title')}</h3>
             <p>{t('mainMenu.games.guessCountry.description')}</p>
-            <span className="menu-tag" style={{background:'#0ea5e9'}}>{t('mainMenu.games.guessCountry.tag')}</span>
           </div>
         </Link>
         <a 
@@ -94,6 +92,7 @@ export default function MainMenu() {
 
         <div className="menu-footer">
           <Link className="menu-primary" to={buildLocalizedPath('/map', currentLanguage)}>
+            <span aria-hidden="true">🗺️ </span>
             {t('mainMenu.exploreMap')}
           </Link>
         </div>

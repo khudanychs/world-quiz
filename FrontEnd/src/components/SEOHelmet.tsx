@@ -166,13 +166,42 @@ export function SEOHelmet({
 
   const defaultStructuredData: Record<string, unknown> = useMemo(() => {
     const isGameRoute = plainPathname.startsWith("/game/");
+    const isAppRoute = plainPathname === "/" || plainPathname.startsWith("/map");
+
+    // Emit valid Schema.org types per route role instead of applying app/game fields to legal or 404 pages.
+    if (isGameRoute) {
+      return {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        name: finalTitle,
+        description: finalDescription,
+        applicationCategory: "EducationalApplication",
+        operatingSystem: "Any",
+        isAccessibleForFree: true,
+        inLanguage: htmlLang,
+        url: finalCanonicalUrl,
+      };
+    }
+
+    if (isAppRoute) {
+      return {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        name: finalTitle,
+        description: finalDescription,
+        applicationCategory: "EducationalApplication",
+        operatingSystem: "Any",
+        isAccessibleForFree: true,
+        inLanguage: htmlLang,
+        url: finalCanonicalUrl,
+      };
+    }
+
     return {
       "@context": "https://schema.org",
-      "@type": isGameRoute ? "Quiz" : "EducationalApplication",
+      "@type": "WebPage",
       name: finalTitle,
       description: finalDescription,
-      applicationCategory: "Game",
-      operatingSystem: "Any",
       inLanguage: htmlLang,
       url: finalCanonicalUrl,
     };
@@ -226,10 +255,6 @@ export function SEOHelmet({
         <html lang={htmlLang} />
         <title>{finalTitle}</title>
         <meta name="description" content={finalDescription} />
-        <meta
-          name="keywords"
-          content="country flag matching game, flag matching game, flag match, geography quiz"
-        />
         <meta name="robots" content={robotsContent} />
         <link rel="canonical" href={finalCanonicalUrl} />
         {alternateUrls.map(({ lang, url }) => (
@@ -249,14 +274,6 @@ export function SEOHelmet({
         <meta name="twitter:title" content={finalTitle} />
         <meta name="twitter:description" content={finalDescription} />
         <meta name="twitter:image" content={finalOgImage} />
-
-        {structuredDataNodes.map((node, index) => (
-          <script
-            key={`jsonld-${index}`}
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(node) }}
-          />
-        ))}
       </Helmet>
     </>
   );

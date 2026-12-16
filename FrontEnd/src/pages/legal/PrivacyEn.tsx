@@ -8,7 +8,7 @@ export function PrivacyEn() {
   return (
     <>
       <h1>Privacy Policy</h1>
-      <p className="last-updated">Last Updated: December 16, 2025</p>
+      <p className="last-updated">Last Updated: December 16, 2026</p>
 
       <section>
         <h2>1. Data Controller</h2>
@@ -113,11 +113,11 @@ export function PrivacyEn() {
           <li><strong>Play History:</strong> Historical record of your gameplay for statistical purposes</li>
         </ul>
 
-        <h3>3.4 Technical Data</h3>
+        <h3>3.4 Technical Data & Analytics</h3>
         <ul>
           <li><strong>Browser Local Storage:</strong> Session tokens, cached leaderboard data, user preferences</li>
-          <li><strong>No Cookies:</strong> We do not use tracking cookies. Only essential session management via
-          Firebase Authentication tokens.</li>
+          <li><strong>No Tracking Cookies:</strong> We do not use advertising or cross-site tracking cookies. Only essential session management via Firebase Authentication tokens.</li>
+          <li><strong>Umami Analytics (Self-Hosted):</strong> We use self-hosted Umami (<code>umami.world-quiz.com</code>) for cookieless, aggregated traffic and session statistics without collecting personal data or tracking users across websites.</li>
         </ul>
       </section>
 
@@ -141,10 +141,9 @@ export function PrivacyEn() {
         <p><strong>Data Processing Agreement:</strong> Google Cloud's GDPR-compliant Data Processing Amendment applies</p>
 
         <h3>4.2 External APIs (No Personal Data Shared)</h3>
-        <p>The following services receive NO personal data:</p>
+        <p>The following external requests receive NO personal data:</p>
         <ul>
-          <li><strong>REST Countries API:</strong> Provides country statistics (anonymous requests)</li>
-          <li><strong>Currency API:</strong> Provides exchange rates (anonymous requests)</li>
+          <li><strong>Currency Exchange Rate API:</strong> Provides currency exchange rates for country details (anonymous requests). Country facts themselves are served from a static dataset hosted with the app.</li>
         </ul>
       </section>
 

@@ -19,12 +19,11 @@
   "mainMenu": {
     "title": "Choose a Game Mode",
     "subtitle": "Pick a mode below, or explore our interactive world map quiz.",
-    "exploreMap": "🗺️ Explore Map",
+    "exploreMap": "Explore Map",
     "games": {
       "physicalGeo": {
         "title": "Physical Geography",
-        "description": "Locate mountains, rivers, deserts, seas and more in this interactive geography game!",
-        "tag": "New"
+        "description": "Locate mountains, rivers, deserts, seas and more in this interactive geography game!"
       },
       "flags": {
         "title": "Flag Match",
@@ -36,13 +35,12 @@
       },
       "guessCountry": {
         "title": "Guess the Country",
-        "description": "Guess the hidden country using precise distance and direction hints.",
-        "tag": "New"
+        "description": "Guess the hidden country using precise distance and direction hints."
       },
       "bangOnline": {
         "title": "Bang! Online",
         "description": "Play the legendary wild west card game directly in your browser.",
-        "tag": "Partner"
+        "tag": "Recommended"
       },
       "flagDatabase": {
         "title": "Just Enough Flags",
@@ -537,7 +535,7 @@
       },
       "guessCountry": {
         "title": "Guess the Country Map Quiz | World Quiz",
-        "description": "Guess the hidden country in five attempts using distance, compass direction, and region hints on an interactive world map in World Quiz."
+        "description": "Guess the hidden country in five attempts on an interactive world map. Unlock continent, population, area, direction, and exact distance hints."
       },
       "terms": {
         "title": "Terms and Conditions | World Quiz",
@@ -588,20 +586,20 @@
         "description": "Practice matching flags of Australia, New Zealand, and Pacific island nations in Oceania on an interactive map with pinpoint island markers."
       },
       "physicalGeoMountains": {
-        "title": "World Mountain Ranges Map Quiz | World Quiz",
-        "description": "Locate major mountain ranges and peaks on a blank world map. Test your knowledge of the Himalayas, Andes, Rockies, Alps, Urals, and more."
+        "title": "Mountains, Peaks & Volcanoes Map Quiz | World Quiz",
+        "description": "Locate mountain ranges, peaks, volcanoes, and depressions on a blank map. Find the Himalayas, Andes, Alps, Mount Everest, K2, Vesuvius, and Etna."
       },
       "physicalGeoRivers": {
-        "title": "World Rivers Map Quiz – Nile & Amazon | World Quiz",
-        "description": "Find major world rivers on an interactive physical map. Practice tracing the Nile, Amazon, Yangtze, Mississippi, Danube, and more online."
+        "title": "World Rivers & Lakes Map Quiz | World Quiz",
+        "description": "Find major rivers and lakes on an interactive physical map. Practice the Nile, Amazon, Yangtze, Danube, Lake Baikal, Lake Victoria, and Superior."
       },
       "physicalGeoDeserts": {
         "title": "World Deserts Map Quiz – Sahara & Gobi | World Quiz",
         "description": "Locate the world's major deserts on a blank map. Challenge yourself to find the Sahara, Gobi, Kalahari, Atacama, Arabian, and Mojave deserts."
       },
       "physicalGeoWaters": {
-        "title": "Seas, Oceans & Lakes Map Quiz | World Quiz",
-        "description": "Identify oceans, seas, bays, straits, and major lakes on an interactive world map. Practice Mediterranean, Caspian, Baikal, and more online."
+        "title": "Oceans, Seas & Straits Map Quiz | World Quiz",
+        "description": "Identify oceans, seas, gulfs, bays, and straits on an interactive world map. Practice the Mediterranean, Caribbean, Red Sea, Persian Gulf, and Gibraltar."
       }
     },
     "h1": {
@@ -617,10 +615,10 @@
       "flagMatchAfrica": "Africa Flag Matching Game",
       "flagMatchAmericas": "Americas Flag Matching Game",
       "flagMatchOceania": "Oceania Flag Matching Game",
-      "physicalGeoMountains": "World Mountain Ranges Map Quiz",
-      "physicalGeoRivers": "World Rivers Map Quiz",
+      "physicalGeoMountains": "World Mountains, Peaks and Volcanoes Map Quiz",
+      "physicalGeoRivers": "World Rivers and Lakes Map Quiz",
       "physicalGeoDeserts": "World Deserts Map Quiz",
-      "physicalGeoWaters": "World Seas, Oceans and Lakes Map Quiz"
+      "physicalGeoWaters": "World Oceans, Seas and Straits Map Quiz"
     },
     "guides": {
       "common": {
@@ -694,20 +692,20 @@
         "scope": "Covers iconic natural features worldwide with localized EN, CS, and DE names, smooth vector overlays, and instant streak feedback."
       },
       "physicalGeoMountains": {
-        "heading": "About World Mountain Ranges Quiz",
-        "summary": "Locate major mountain systems and highland chains on a blank physical map, from the Himalayas and Andes to the Alps, Rockies, and Urals.",
-        "rule1": "Find the prompted mountain range on the map and click directly on its highlighted polygon.",
-        "rule2": "Zoom in on Europe, Central Asia, or the Americas when ranges sit close together.",
-        "rule3": "Skip tricky ranges to see the map automatically pan to their location and learn them.",
-        "scope": "Includes major continental divides, alpine systems, and classic school-geography mountain ranges across every inhabited continent."
+        "heading": "About Mountains, Peaks and Volcanoes Quiz",
+        "summary": "Locate major mountain ranges, individual peaks, volcanoes, and land depressions on a blank physical map, including the Himalayas, Andes, Alps, Mount Everest, and Vesuvius.",
+        "rule1": "Check the feature name and icon in the top HUD, then click its mountain range band or peak marker on the map.",
+        "rule2": "Zoom in on Europe, Central Asia, or the Americas when ranges and peaks sit close together.",
+        "rule3": "Skip an unfamiliar feature to pan directly to its location on the map.",
+        "scope": "Includes 27 mountain ranges, over 50 peaks, 22 volcanoes, and notable elevation depressions across all continents."
       },
       "physicalGeoRivers": {
-        "heading": "About World Rivers Quiz",
-        "summary": "Trace Earth’s great river systems across all continents, including the Nile, Amazon, Yangtze, Mississippi, Danube, Rhine, and Mekong.",
-        "rule1": "Click along the course of the river requested in the top HUD bar.",
-        "rule2": "Zoom into dense river basins in Europe, China, and South America for pinpoint accuracy.",
-        "rule3": "Use Skip to pan directly to an unknown river and build your streak on the next run.",
-        "scope": "Great for students and trivia players learning major drainage basins, river mouths, and transboundary waterways around the globe."
+        "heading": "About World Rivers and Lakes Quiz",
+        "summary": "Find major world rivers and 19 notable lakes on a blank physical map, including the Nile, Amazon, Yangtze, Mississippi, Danube, Lake Baikal, and Lake Victoria.",
+        "rule1": "Click along the course of the requested river or directly on the shaded lake basin.",
+        "rule2": "Zoom into dense river networks and lake regions in Europe, East Africa, China, and North America.",
+        "rule3": "Use Skip to pan directly to an unknown river or lake and review its position.",
+        "scope": "Combines major river systems across every inhabited continent with freshwater and saline lakes such as Baikal, Victoria, Tanganyika, Superior, and the Dead Sea."
       },
       "physicalGeoDeserts": {
         "heading": "About World Deserts Quiz",
@@ -718,20 +716,20 @@
         "scope": "Covers classic subtropical, rain-shadow, coastal, and continental deserts taught in physical geography courses."
       },
       "physicalGeoWaters": {
-        "heading": "About Seas, Oceans and Lakes Quiz",
-        "summary": "Identify the world’s oceans, marginal seas, gulfs, bays, straits, and major inland lakes on an interactive hydrographic map.",
-        "rule1": "Click the ocean, sea, gulf, or lake requested in the top prompt.",
-        "rule2": "Zoom into enclosed waterways such as the Mediterranean, Baltic, Red Sea, or Great Lakes.",
-        "rule3": "Use Skip to reveal and pan directly to smaller seas and inland basins.",
-        "scope": "Combines marine regions and major freshwater or saline lakes (like Baikal, Caspian, Victoria, and Tanganyika) in one comprehensive water quiz."
+        "heading": "About Oceans, Seas and Straits Quiz",
+        "summary": "Identify the five world oceans, marginal seas, gulfs, bays, and straits on a hydrographic map without country borders.",
+        "rule1": "Click the ocean, sea, gulf, bay, or strait requested in the top HUD.",
+        "rule2": "Zoom into narrow waterways and coastal seas such as the Mediterranean, Baltic, Red Sea, Bosphorus, or Strait of Malacca.",
+        "rule3": "Use Skip to reveal and pan directly to smaller gulfs, channels, and straits.",
+        "scope": "Covers playable oceans, coastal and marginal seas, major gulfs, bays, and key maritime straits and passages worldwide."
       },
       "guessCountry": {
         "heading": "About Guess the Country Quiz",
-        "summary": "Deduce a mystery country in up to five guesses using real-time geodesic distance, compass bearing, and continent clues on the world map.",
-        "rule1": "Click any country on the map to submit your first guess and reveal how close you are.",
-        "rule2": "Follow the kilometer distance, compass arrow, and color temperature toward the hidden nation.",
-        "rule3": "Find the target within five attempts to win, then start a new randomized round immediately.",
-        "scope": "Trains spatial intuition, relative positions, and continental geography across all playable countries without relying on flags or names first."
+        "summary": "Find a hidden country within five attempts using clues that unlock step by step after each guess on the world map.",
+        "rule1": "Click any country on the map for your first guess to check whether it shares the target's continent and subregion.",
+        "rule2": "New clues unlock as you go: population and area on guess 2, compass direction on guess 3, and exact kilometer distance on guess 4.",
+        "rule3": "Identify the target within five attempts to win, or see it highlighted in blue when the round ends.",
+        "scope": "Tests spatial orientation, relative country sizes, and regional geography across playable nations without showing flags."
       },
       "worldMap": {
         "heading": "Interactive World Map Explorer",

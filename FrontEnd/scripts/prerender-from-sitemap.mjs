@@ -49,7 +49,6 @@ const SINGLETON_SEO_SELECTORS = [
   'title',
   'link[rel="canonical"]',
   'meta[name="description"]',
-  'meta[name="keywords"]',
   'meta[name="robots"]',
   ...["type", "site_name", "locale", "url", "title", "description", "image"]
     .map((property) => `meta[property="og:${property}"]`),

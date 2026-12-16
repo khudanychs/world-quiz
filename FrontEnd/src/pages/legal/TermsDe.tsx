@@ -8,7 +8,7 @@ export function TermsDe() {
   return (
     <>
       <h1>Nutzungsbedingungen</h1>
-      <p className="last-updated">Zuletzt aktualisiert: 16. Dezember 2025</p>
+      <p className="last-updated">Zuletzt aktualisiert: 16. Dezember 2026</p>
 
       <section>
         <h2>1. Annahme der Bedingungen</h2>
@@ -25,7 +25,7 @@ export function TermsDe() {
         <ul>
           <li>Interaktive kartenbasierte Geografie-Quizze</li>
           <li>Karten-Zuordnungsspiele mit Länderflaggen und -umrissen</li>
-          <li>Eine umfassende Länderenzyklopädie mit Live-Daten</li>
+          <li>Ein Länderlexikon mit geografischen Fakten und Wechselkursen</li>
           <li>Globale Bestenlisten und Verfolgung von Spielständen</li>
         </ul>
         <p>
@@ -79,10 +79,7 @@ export function TermsDe() {
       <section>
         <h2>5. Geistiges Eigentum</h2>
         <p>
-          Alle Inhalte, Merkmale und Funktionen von World Quiz, einschließlich, aber nicht beschränkt auf Text, Grafiken, Logos, Symbole und Software, sind Eigentum des Dienstanbieters und durch internationale Urheber-, Marken- und andere Gesetze zum Schutz des geistigen Eigentums geschützt.
-        </p>
-        <p>
-          Der Dienst ist unter der MIT-Lizenz für die Open-Source-Codebasis lizenziert. Die Marke World Quiz, das Design und die nutzergenerierten Inhalte bleiben jedoch urheberrechtlich geschützt.
+          Alle Inhalte, Merkmale, das Design und die Software von World Quiz, einschließlich, aber nicht beschränkt auf Text, Grafiken, Logos, Symbole und Quellcode, sind proprietäres Eigentum des Dienstanbieters und durch internationale Urheber-, Marken- und andere Gesetze zum Schutz des geistigen Eigentums geschützt. Unbefugtes Kopieren, Ändern oder Verbreiten ohne vorherige schriftliche Genehmigung ist untersagt.
         </p>
       </section>
 

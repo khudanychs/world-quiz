@@ -8,7 +8,7 @@ export function TermsEn() {
   return (
     <>
       <h1>Terms & Conditions</h1>
-      <p className="last-updated">Last Updated: December 16, 2025</p>
+      <p className="last-updated">Last Updated: December 16, 2026</p>
 
       <section>
         <h2>1. Acceptance of Terms</h2>
@@ -26,7 +26,7 @@ export function TermsEn() {
         <ul>
           <li>Interactive map-based geography quizzes</li>
           <li>Card matching games with country flags and shapes</li>
-          <li>A comprehensive country encyclopedia with live data</li>
+          <li>A country encyclopedia with geographic facts and currency exchange rates</li>
           <li>Global leaderboards and score tracking</li>
         </ul>
         <p>
@@ -82,12 +82,10 @@ export function TermsEn() {
         <h2>5. Intellectual Property</h2>
         <p>
           All content, features, and functionality of World Quiz, including but not limited to
-          text, graphics, logos, icons, and software, are owned by the Service provider and are
-          protected by international copyright, trademark, and other intellectual property laws.
-        </p>
-        <p>
-          The Service is licensed under the MIT License for the open-source codebase. However,
-          the World Quiz brand, design, and user-generated content remain proprietary.
+          text, graphics, logos, icons, design, and software, are proprietary to the Service
+          provider and protected by international copyright, trademark, and other intellectual
+          property laws. Unauthorized copying, modification, or redistribution without prior
+          written permission is prohibited.
         </p>
       </section>
 

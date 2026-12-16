@@ -8,7 +8,7 @@ export function TermsCs() {
   return (
     <>
       <h1>Podmínky použití</h1>
-      <p className="last-updated">Naposledy aktualizováno: 16. prosince 2025</p>
+      <p className="last-updated">Naposledy aktualizováno: 16. prosince 2026</p>
 
       <section>
         <h2>1. Přijetí podmínek</h2>
@@ -25,7 +25,7 @@ export function TermsCs() {
         <ul>
           <li>Interaktivní geografické kvízy založené na mapě</li>
           <li>Hry s přiřazováním karet s vlajkami a tvary států</li>
-          <li>Komplexní encyklopedii zemí s aktuálními daty</li>
+          <li>Encyklopedii zemí se zeměpisnými údaji a směnnými kurzy měn</li>
           <li>Globální žebříčky a sledování skóre</li>
         </ul>
         <p>
@@ -79,10 +79,7 @@ export function TermsCs() {
       <section>
         <h2>5. Duševní vlastnictví</h2>
         <p>
-          Veškerý obsah, funkce a vlastnosti Služby World Quiz, včetně (mimo jiné) textu, grafiky, log, ikon a softwaru, jsou majetkem poskytovatele Služby a jsou chráněny mezinárodními zákony o autorských právech, ochranných známkách a dalších zákonech o duševním vlastnictví.
-        </p>
-        <p>
-          Služba je licencována pod licencí MIT pro open-source kód. Značka World Quiz, design a uživatelsky generovaný obsah však zůstávají vlastnictvím tvůrce.
+          Veškerý obsah, funkce, design a software Služby World Quiz, včetně (mimo jiné) textu, grafiky, log, ikon a zdrojového kódu, jsou proprietárním majetkem poskytovatele Služby a jsou chráněny mezinárodními zákony o autorských právech, ochranných známkách a dalších zákonech o duševním vlastnictví. Neoprávněné kopírování, úpravy nebo šíření bez předchozího písemného souhlasu jsou zakázány.
         </p>
       </section>
 

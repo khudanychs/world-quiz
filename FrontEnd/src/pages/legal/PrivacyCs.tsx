@@ -8,7 +8,7 @@ export function PrivacyCs() {
   return (
     <>
       <h1>Zásady ochrany osobních údajů</h1>
-      <p className="last-updated">Naposledy aktualizováno: 16. prosince 2025</p>
+      <p className="last-updated">Naposledy aktualizováno: 16. prosince 2026</p>
 
       <section>
         <h2>1. Správce údajů</h2>
@@ -108,10 +108,11 @@ export function PrivacyCs() {
           <li><strong>Historie hraní:</strong> Historický záznam vašeho hraní pro statistické účely.</li>
         </ul>
 
-        <h3>3.4 Technická data</h3>
+        <h3>3.4 Technická data a analytika</h3>
         <ul>
           <li><strong>Místní úložiště prohlížeče (Local Storage):</strong> Relace (tokeny), uložená data žebříčků (cache), uživatelské předvolby.</li>
-          <li><strong>Žádné soubory cookie:</strong> Nepoužíváme sledovací soubory cookie. Pouze nezbytnou správu relace prostřednictvím tokenů Firebase Authentication.</li>
+          <li><strong>Žádné sledovací cookies:</strong> Nepoužíváme reklamní ani sledovací soubory cookie. Pouze nezbytnou správu relace prostřednictvím tokenů Firebase Authentication.</li>
+          <li><strong>Analytika Umami (vlastní provoz):</strong> Pro měření návštěvnosti a agregovaných statistik relací používáme vlastní instanci Umami (<code>umami.world-quiz.com</code>) bez cookies, bez osobních údajů a bez sledování napříč weby.</li>
         </ul>
       </section>
 
@@ -133,11 +134,10 @@ export function PrivacyCs() {
         <p><strong>Zásady ochrany osobních údajů:</strong> <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">firebase.google.com/support/privacy</a></p>
         <p><strong>Smlouva o zpracování údajů:</strong> Uplatňuje se dodatek o zpracování dat Google Cloud v souladu s GDPR.</p>
 
-        <h3>4.2 Externí rozhraní API (Žádná sdílená osobní data)</h3>
-        <p>Následující služby NEPŘIJÍMAJÍ žádné osobní údaje:</p>
+        <h3>4.2 Externí rozhraní API (žádná sdílená osobní data)</h3>
+        <p>Následující externí požadavky NEPŘIJÍMAJÍ žádné osobní údaje:</p>
         <ul>
-          <li><strong>REST Countries API:</strong> Poskytuje statistiky o zemích (anonymní požadavky)</li>
-          <li><strong>Currency API:</strong> Poskytuje směnné kurzy (anonymní požadavky)</li>
+          <li><strong>API směnných kurzů:</strong> Poskytuje kurzy měn v detailu zemí (anonymní požadavky). Základní údaje o státech se načítají ze statického datasetu přímo z aplikace.</li>
         </ul>
       </section>
 

@@ -124,10 +124,10 @@ async function getPhysicalGeoModeRoutes() {
       path.join(publicDir, "fixed_rivers.json"),
       path.join(publicDir, "fixed_rivers.geojson"),
       path.join(publicDir, "rivers.json"),
+      path.join(publicDir, "lakes.json"),
     ],
     waters: [
       path.join(publicDir, "FinalMarines10m.json"),
-      path.join(publicDir, "lakes.json"),
     ],
   };
 

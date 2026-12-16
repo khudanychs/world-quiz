@@ -8,7 +8,7 @@ export function PrivacyDe() {
   return (
     <>
       <h1>Datenschutzerklärung</h1>
-      <p className="last-updated">Zuletzt aktualisiert: 16. Dezember 2025</p>
+      <p className="last-updated">Zuletzt aktualisiert: 16. Dezember 2026</p>
 
       <section>
         <h2>1. Verantwortliche Stelle</h2>
@@ -108,10 +108,11 @@ export function PrivacyDe() {
           <li><strong>Spielhistorie:</strong> Historische Aufzeichnung Ihres Spielverlaufs für statistische Zwecke.</li>
         </ul>
 
-        <h3>3.4 Technische Daten</h3>
+        <h3>3.4 Technische Daten & Analytik</h3>
         <ul>
           <li><strong>Lokaler Browser-Speicher (Local Storage):</strong> Sitzungstoken, zwischengespeicherte Bestenlisten-Daten (Cache), Benutzereinstellungen.</li>
-          <li><strong>Keine Cookies:</strong> Wir verwenden keine Tracking-Cookies. Nur wesentliches Sitzungsmanagement über Firebase-Authentifizierungstoken.</li>
+          <li><strong>Keine Tracking-Cookies:</strong> Wir verwenden keine Werbe- oder Tracking-Cookies. Nur wesentliches Sitzungsmanagement über Firebase-Authentifizierungstoken.</li>
+          <li><strong>Umami Analytics (selbst gehostet):</strong> Für aggregierte Besucher- und Sitzungsstatistiken nutzen wir eine selbst gehostete Umami-Instanz (<code>umami.world-quiz.com</code>) ohne Cookies, ohne personenbezogene Daten und ohne websiteübergreifendes Tracking.</li>
         </ul>
       </section>
 
@@ -133,11 +134,10 @@ export function PrivacyDe() {
         <p><strong>Datenschutzerklärung:</strong> <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">firebase.google.com/support/privacy</a></p>
         <p><strong>Auftragsverarbeitungsvertrag:</strong> Der DSGVO-konforme Zusatz zur Datenverarbeitung von Google Cloud findet Anwendung.</p>
 
-        <h3>4.2 Externe APIs (Keine Weitergabe personenbezogener Daten)</h3>
-        <p>Die folgenden Dienste erhalten KEINE personenbezogenen Daten:</p>
+        <h3>4.2 Externe APIs (keine Weitergabe personenbezogener Daten)</h3>
+        <p>Die folgenden externen Anfragen erhalten KEINE personenbezogenen Daten:</p>
         <ul>
-          <li><strong>REST Countries API:</strong> Liefert Länderstatistiken (anonyme Anfragen)</li>
-          <li><strong>Currency API:</strong> Liefert Wechselkurse (anonyme Anfragen)</li>
+          <li><strong>Wechselkurs-API:</strong> Liefert Wechselkurse für die Länderdetails (anonyme Anfragen). Die Länderdaten selbst stammen aus einem statischen Datensatz der Anwendung.</li>
         </ul>
       </section>
 

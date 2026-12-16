@@ -19,12 +19,11 @@
   "mainMenu": {
     "title": "Wähle ein Spiel",
     "subtitle": "Wähle ein Quiz oder erkunde die interaktive Weltkarte.",
-    "exploreMap": "🗺️ Karte öffnen",
+    "exploreMap": "Karte öffnen",
     "games": {
       "physicalGeo": {
         "title": "Naturgeografie",
-        "description": "Finde Berge, Flüsse, Wüsten und Meere auf der Karte!",
-        "tag": "Neu"
+        "description": "Finde Berge, Flüsse, Wüsten und Meere auf der Karte!"
       },
       "flags": {
         "title": "Flaggen-Quiz",
@@ -36,13 +35,12 @@
       },
       "guessCountry": {
         "title": "Land erraten",
-        "description": "Finde das versteckte Land durch Distanz- und Richtungshilfen.",
-        "tag": "Neu"
+        "description": "Finde das versteckte Land durch Distanz- und Richtungshilfen."
       },
       "bangOnline": {
         "title": "Bang! Online",
         "description": "Spiele das legendäre Wild-West-Kartenspiel direkt in deinem Browser.",
-        "tag": "Partner"
+        "tag": "Tipp"
       },
       "flagDatabase": {
         "title": "Just Enough Flags",
@@ -416,7 +414,7 @@
       "mountains": "Gebirge & Höhenextreme",
       "rivers": "Flüsse & Seen",
       "deserts": "Wüsten",
-      "waters": "Gewässer"
+      "waters": "Meere, Ozeane & Meerengen"
     },
     "iconLegend": {
       "buttonLabel": "Symbollegende",
@@ -537,7 +535,7 @@
       },
       "guessCountry": {
         "title": "Land erraten: Das Geografie-Rätsel | World Quiz",
-        "description": "Errate das geheime Land in fünf Versuchen mithilfe von Distanz-, Richtungs- und Kontinenthinweisen auf der interaktiven World Quiz Weltkarte."
+        "description": "Errate das geheime Land in fünf Versuchen auf der Weltkarte. Hinweise zu Kontinent, Einwohnern, Fläche, Richtung und Distanz schalten sich frei."
       },
       "terms": {
         "title": "Nutzungsbedingungen & AGB | World Quiz",
@@ -588,20 +586,20 @@
         "description": "Übe die Flaggen von Australien, Neuseeland und den Pazifik-Inselstaaten Ozeaniens auf der interaktiven Karte mit präzisen Inselmarkierungen."
       },
       "physicalGeoMountains": {
-        "title": "Gebirge der Welt Quiz – Stumme Karte | World Quiz",
-        "description": "Finde berühmte Gebirge und Gipfel auf der stummen Weltkarte. Teste dein Wissen über Himalaya, Anden, Alpen, Rocky Mountains, Ural und mehr."
+        "title": "Gebirge, Gipfel & Vulkane Quiz | World Quiz",
+        "description": "Finde Gebirge, Berggipfel, Vulkane und Senken auf der stummen Weltkarte. Teste dein Wissen zu Himalaya, Anden, Alpen, Mount Everest, K2 und Ätna."
       },
       "physicalGeoRivers": {
-        "title": "Flüsse der Welt Quiz – Nil & Amazonas | World Quiz",
-        "description": "Finde die wichtigsten Flüsse der Welt auf der interaktiven Karte. Übe Nil, Amazonas, Jangtse, Mississippi, Donau und viele weitere Ströme."
+        "title": "Flüsse & Seen der Welt Quiz | World Quiz",
+        "description": "Finde große Flüsse und Seen auf der stummen Weltkarte. Übe Nil, Amazonas, Jangtse, Donau, Baikalsee, Victoriasee, Tanganjikasee und Oberen See."
       },
       "physicalGeoDeserts": {
         "title": "Wüsten der Welt Quiz – Sahara & Gobi | World Quiz",
         "description": "Finde die größten Wüsten der Erde auf der stummen Karte. Teste dich an Sahara, Gobi, Kalahari, Atacama, Arabischer Wüste und Mojave-Wüste."
       },
       "physicalGeoWaters": {
-        "title": "Meere, Ozeane & Seen Quiz – Gewässer | World Quiz",
-        "description": "Erkenne Ozeane, Meere, Buchten, Meerengen und große Seen auf der stummen Weltkarte. Übe Mittelmeer, Kaspisches Meer, Baikalsee und mehr."
+        "title": "Meere, Ozeane & Meerengen Quiz | World Quiz",
+        "description": "Erkenne Ozeane, Meere, Golfe, Buchten und Meerengen auf der stummen Weltkarte. Übe Mittelmeer, Karibik, Rotes Meer, Persischen Golf und Bosporus."
       }
     },
     "h1": {
@@ -617,10 +615,10 @@
       "flagMatchAfrica": "Afrika Flaggen-Quiz",
       "flagMatchAmericas": "Amerika Flaggen-Quiz",
       "flagMatchOceania": "Ozeanien Flaggen-Quiz",
-      "physicalGeoMountains": "Gebirge der Welt Quiz",
-      "physicalGeoRivers": "Flüsse der Welt Quiz",
+      "physicalGeoMountains": "Gebirge, Gipfel und Vulkane der Welt Quiz",
+      "physicalGeoRivers": "Flüsse und Seen der Welt Quiz",
       "physicalGeoDeserts": "Wüsten der Welt Quiz",
-      "physicalGeoWaters": "Meere, Ozeane und Seen Quiz"
+      "physicalGeoWaters": "Meere, Ozeane und Meerengen Quiz"
     },
     "guides": {
       "common": {
@@ -694,20 +692,20 @@
         "scope": "Deckt klassische Naturräume weltweit mit deutschen Bezeichnungen, klaren Vektorformen und direktem Feedback ab."
       },
       "physicalGeoMountains": {
-        "heading": "Über das Gebirge-der-Welt-Quiz",
-        "summary": "Bestimme die Lage großer Gebirgszüge auf der stummen Karte – von Himalaya, Anden und Rocky Mountains bis zu Alpen, Ural und Kaukasus.",
-        "rule1": "Klicke direkt auf die markierte Gebirgsregion, die oben im HUD angezeigt wird.",
-        "rule2": "Zoome in Europa oder Zentralasien hinein, wenn mehrere Gebirge nah beieinanderliegen.",
-        "rule3": "Beim Überspringen schwenkt die Karte automatisch auf das richtige Gebirge zum Einprägen.",
-        "scope": "Enthält wichtige Gebirgsketten und Hochländer aller bewohnten Kontinente für Schule, Studium und Allgemeinwissen."
+        "heading": "Über das Gebirge-, Gipfel- und Vulkane-Quiz",
+        "summary": "Bestimme die Lage großer Gebirgszüge, einzelner Berggipfel, Vulkane und Senken auf der stummen Karte, darunter Himalaya, Anden, Alpen, Mount Everest und Vesuv.",
+        "rule1": "Prüfe Namen und Symbol im oberen HUD und klicke auf den Gebirgszug oder den Marker für Gipfel und Vulkane.",
+        "rule2": "Zoome in Europa, Zentralasien oder Amerika hinein, wenn Gebirge und Gipfel dicht beieinanderliegen.",
+        "rule3": "Beim Überspringen schwenkt die Karte direkt auf das gesuchte Objekt.",
+        "scope": "Enthält 27 Gebirgsketten, über 50 Berggipfel, 22 Vulkane und bekannte Senken auf allen Kontinenten."
       },
       "physicalGeoRivers": {
-        "heading": "Über das Flüsse-der-Welt-Quiz",
-        "summary": "Finde die größten Ströme aller Kontinente auf der Karte – darunter Nil, Amazonas, Jangtse, Mississippi, Donau, Rhein, Ganges und Mekong.",
-        "rule1": "Klicke entlang des Flusslaufs, der im oberen Panel abgefragt wird.",
-        "rule2": "Nutze den Zoom in dichten Flussnetzen Europas, Chinas und Südamerikas.",
-        "rule3": "Mit Überspringen zeigt dir die Karte sofort Verlauf und Lage unbekannter Flüsse.",
-        "scope": "Festigt Wissen über große Einzugsgebiete, Flussmündungen und wichtige Wasserstraßen weltweit."
+        "heading": "Über das Flüsse-und-Seen-Quiz",
+        "summary": "Finde große Flüsse aller Kontinente und 19 bekannte Seen auf der stummen Karte, darunter Nil, Amazonas, Jangtse, Donau, Baikalsee und Victoriasee.",
+        "rule1": "Klicke entlang des gesuchten Flusslaufs oder direkt auf die markierte Fläche des Sees.",
+        "rule2": "Nutze den Zoom in dichten Fluss- und Seengebieten in Europa, Ostafrika, China und Nordamerika.",
+        "rule3": "Mit Überspringen zeigt die Karte sofort Verlauf und Lage unbekannter Flüsse oder Seen.",
+        "scope": "Kombiniert große Flusssysteme mit wichtigen Süß- und Salzseen wie Baikalsee, Victoriasee, Tanganjikasee, Oberem See und Totem Meer."
       },
       "physicalGeoDeserts": {
         "heading": "Über das Wüsten-der-Welt-Quiz",
@@ -718,20 +716,20 @@
         "scope": "Umfasst die wichtigsten Subtropen-, Küsten- und Binnenwüsten aus dem Erdkundeunterricht."
       },
       "physicalGeoWaters": {
-        "heading": "Über das Meere-, Ozeane- & Seen-Quiz",
-        "summary": "Erkenne Weltmeere, Randmeere, Buchten, Meerengen und große Binnenseen auf einer interaktiven Gewässerkarte.",
-        "rule1": "Klicke auf den Ozean, das Meer, die Bucht oder den See aus dem oberen Hinweis.",
-        "rule2": "Zoome in enge Seegebiete wie Mittelmeer, Ostsee, Rotes Meer oder die Großen Seen.",
-        "rule3": "Nutze Überspringen, um kleinere Randmeere und Seen sofort auf der Karte zu sehen.",
-        "scope": "Verbindet marine Gewässer mit den größten Süß- und Salzseen der Erde wie Baikalsee, Kaspischem Meer und Victoriasee."
+        "heading": "Über das Meere-, Ozeane- und Meerengen-Quiz",
+        "summary": "Erkenne die fünf Weltmeere, Rand- und Binnenmeere, Golfe, Buchten und Meerengen auf einer Gewässerkarte ohne Landesgrenzen.",
+        "rule1": "Klicke auf den Ozean, das Meer, den Golf, die Bucht oder die Meerenge aus dem oberen Hinweis.",
+        "rule2": "Zoome in enge Seegebiete wie Mittelmeer, Ostsee, Rotes Meer, Bosporus oder die Straße von Malakka.",
+        "rule3": "Nutze Überspringen, um kleinere Golfe, Buchten und Meerengen direkt auf der Karte zu sehen.",
+        "scope": "Deckt Ozeane, Küsten- und Randmeere sowie wichtige Golfe, Buchten und Meeresstraßen weltweit ab."
       },
       "guessCountry": {
         "heading": "Über das Spiel Land erraten",
-        "summary": "Finde ein geheimes Land in maximal fünf Versuchen mithilfe von Kilometerdistanz, Kompassrichtung und Kontinenthinweisen auf der Weltkarte.",
-        "rule1": "Klicke ein beliebiges Land an, um deinen ersten Tipp abzugeben.",
-        "rule2": "Nutze Entfernung, Richtungspfeil und Farbabstufung, um dich schrittweise anzunähern.",
-        "rule3": "Errate das Zielland innerhalb von fünf Versuchen und starte sofort eine neue Runde.",
-        "scope": "Schult räumliches Orientierungsvermögen, Entfernungsgefühl und Nachbarschaftsbeziehungen ganz ohne Flaggenhinweis."
+        "summary": "Finde ein geheimes Land in maximal fünf Versuchen mithilfe von Hinweisen, die sich nach jedem Tipp schrittweise freischalten.",
+        "rule1": "Klicke ein beliebiges Land auf der Karte an, um beim ersten Versuch Kontinent und Teilregion zu prüfen.",
+        "rule2": "Weitere Hinweise folgen Schritt für Schritt: Einwohner und Fläche ab Versuch 2, Kompassrichtung ab Versuch 3 und genaue Kilometerdistanz ab Versuch 4.",
+        "rule3": "Errate das Zielland innerhalb von fünf Versuchen; ansonsten wird es am Rundenende blau markiert.",
+        "scope": "Trainiert räumliche Orientierung, das Abschätzen von Einwohnerzahl und Fläche sowie die Lage von Regionen ganz ohne Flaggen."
       },
       "worldMap": {
         "heading": "Interaktive Weltkarte zum Entdecken",
